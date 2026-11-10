@@ -1,0 +1,65 @@
+[
+  {
+    "file": "10432005-hd_1920_1080_30fps__trap_subtitle_big.mp4",
+    "type": "subtitle_big",
+    "expected": "HAS_SUBTITLE",
+    "derived_from": "10432005-hd_1920_1080_30fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "4820932-hd_1920_1080_25fps__trap_subtitle_big.mp4",
+    "type": "subtitle_big",
+    "expected": "HAS_SUBTITLE",
+    "derived_from": "4820932-hd_1920_1080_25fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "3797834-hd_1920_1080_25fps__trap_subtitle_small.mp4",
+    "type": "subtitle_small",
+    "expected": "HAS_SUBTITLE(小字号，默认阈值会漏检)",
+    "derived_from": "3797834-hd_1920_1080_25fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "7752901-hd_1920_1080_30fps__trap_watermark.mp4",
+    "type": "watermark",
+    "expected": "HAS_WATERMARK",
+    "derived_from": "7752901-hd_1920_1080_30fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "15044058_1920_1080_24fps__trap_watermark.mp4",
+    "type": "watermark",
+    "expected": "HAS_WATERMARK",
+    "derived_from": "15044058_1920_1080_24fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "10320573-hd_1920_1080_25fps__trap_black_gap.mp4",
+    "type": "black_gap",
+    "expected": "BLACK_FRAMES 或镜头被切短",
+    "derived_from": "10320573-hd_1920_1080_25fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "3325983-hd_1920_1080_24fps__trap_black_gap.mp4",
+    "type": "black_gap",
+    "expected": "BLACK_FRAMES 或镜头被切短",
+    "derived_from": "3325983-hd_1920_1080_24fps.mp4",
+    "original_kept_in_pool": false
+  },
+  {
+    "file": "7964845-uhd_3840_2160_30fps__trap_near_dup.mp4",
+    "type": "near_dup",
+    "expected": "DUPLICATE_OF",
+    "derived_from": "7964845-uhd_3840_2160_30fps.mp4",
+    "original_kept_in_pool": true
+  },
+  {
+    "file": "6890262-hd_1920_1080_30fps__trap_near_dup.mp4",
+    "type": "near_dup",
+    "expected": "DUPLICATE_OF",
+    "derived_from": "6890262-hd_1920_1080_30fps.mp4",
+    "original_kept_in_pool": true
+  }
+]

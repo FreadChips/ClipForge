@@ -1,0 +1,10 @@
+# 不需要动作模型的演示需求：只做质检和选片，用来先跑通流程
+request_id: demo_any
+text: 给我 4 段 4–12 秒、短边至少 720 的片段，排除黑屏、重复、水印和字幕
+quota: {any: 4}
+constraints:
+  duration_s: [4, 12]
+  min_short_side: 720
+exclude: [BLACK_FRAMES, DUPLICATE, HAS_WATERMARK, HAS_SUBTITLE]
+diversity: {max_per_source_video: 1}
+review: required

@@ -1,0 +1,5 @@
+# 文本文件在仓库里统一用 LF，避免 Windows / Linux 之间换行符来回变
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp4 binary

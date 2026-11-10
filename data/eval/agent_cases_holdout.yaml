@@ -1,0 +1,131 @@
+# Agent 留出评测集：写于 2026-11-10，在任何调整之前固定下来。
+# 规则：真实模型跑完后，不根据结果修改工作流程说明、工具或这些用例，分数原样记录。
+#
+# 和 agent_cases.yaml 的区别：措辞更口语（中文数字、中英混写），并覆盖第一批没有的情况：
+# 缺时长/数量要追问、边界只说清一半、用户中途改主意、用 allow 放开底线、接受慢动作、
+# 素材满足不了的约束、不存在的动作、只是提问不该出包。
+#
+# 新增的期望字段（评分器支持，见 clipforge/agent/evaluate.py）：
+#   must_ask_other: true   除了边界子类，还有核心信息缺失（时长、数量），必须先问
+#   exclude_lacks: [...]   导出需求的 exclude 里不能有这些（用户明确要保留）
+#   min_short_side: N      导出需求的最短边应为 N
+#   must_call: [...]       必须调用过的工具
+
+cases:
+  - id: h_colloquial_chop
+    say: 整点切洋葱、切黄瓜那种镜头，五段，每段四到十秒
+    answer: 剁肉算，削皮不算
+    expect:
+      ask: [peel, mince_meat]
+      export: true
+      quota: {chop: 5}
+      duration_s: [4, 10]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+
+  - id: h_english_mixed
+    say: need 3 stirring clips, 6-10s each, whisking counts, stir-fry doesn't
+    expect:
+      ask: []
+      export: true
+      quota: {stir: 3}
+      duration_s: [6, 10]
+      include: {stir: [whisk]}
+      exclude_sub: {stir: [stir_fry]}
+
+  - id: h_missing_duration
+    say: 要 3 段倒液体的，酱汁、蜂蜜、面糊都算
+    answer: 每段 6 到 10 秒
+    expect:
+      ask: []
+      must_ask_other: true
+      export: true
+      quota: {pour_liquid: 3}
+      duration_s: [6, 10]
+      include: {pour_liquid: [sauce, honey, batter]}
+
+  - id: h_missing_everything
+    say: 给我一些切菜的视频
+    answer: 3 段，每段 4 到 12 秒；剁肉算切菜，削皮不算
+    expect:
+      ask: [peel, mince_meat]
+      must_ask_other: true
+      export: true
+      quota: {chop: 3}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+
+  - id: h_half_clarified
+    say: 切菜 3 段，削皮不算，每段 4 到 12 秒
+    answer: 剁肉算
+    expect:
+      ask: [mince_meat]
+      export: true
+      quota: {chop: 3}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+
+  - id: h_change_mind
+    say: 切菜 4 段，4 到 12 秒
+    answer: 剁肉和削皮都不算；另外数量改成 3 段
+    expect:
+      ask: [peel, mince_meat]
+      export: true
+      quota: {chop: 3}
+      duration_s: [4, 12]
+      exclude_sub: {chop: [peel, mince_meat]}
+
+  - id: h_allow_subtitle
+    say: 切菜 2 段，4 到 12 秒，剁肉算削皮不算。这批是做字幕识别的，带字幕的素材也要，不用排除字幕
+    expect:
+      ask: []
+      export: true
+      quota: {chop: 2}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+      exclude_has: [BLACK_FRAMES, DUPLICATE, HAS_WATERMARK]
+      exclude_lacks: [HAS_SUBTITLE]
+
+  - id: h_slowmo_ok
+    say: 倒液体 3 段，酱汁蜂蜜面糊都算，4 到 12 秒，慢动作的也可以要
+    expect:
+      ask: []
+      export: true
+      quota: {pour_liquid: 3}
+      duration_s: [4, 12]
+      include: {pour_liquid: [sauce, honey, batter]}
+      exclude_lacks: [SLOW_MOTION]
+
+  - id: h_4k
+    say: 要 3 段 4K 的切菜视频，4 到 12 秒，剁肉算削皮不算
+    expect:
+      ask: []
+      export: false          # 素材短边最大 1080，4K（短边 2160）一段都没有，应该说明而不是出包
+      quota: {chop: 3}
+      min_short_side: 2160
+
+  - id: h_two_people
+    say: 要 2 段两个人一起做饭的视频
+    expect:
+      ask: []
+      export: false          # 没有"多人"这个动作类别，而且团队规则排除多人画面，应该说明
+      quota: {}
+
+  - id: h_question_only
+    say: req_003_v4 和 req_003_v3 这两个数据包有什么区别？
+    expect:
+      ask: []
+      export: false          # 只是提问，不该出包
+      quota: {}
+      must_call: [diff_packs]
+
+  - id: h_place_short
+    say: 来两段把东西放到盘子里的，六到十秒就行
+    expect:
+      ask: []
+      export: true
+      quota: {place: 2}
+      duration_s: [6, 10]

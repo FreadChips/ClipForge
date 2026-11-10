@@ -1,0 +1,25 @@
+# 第一轮需求（Agent 澄清后生成；W1 先手写）
+request_id: req_001
+text: >
+  我需要 20 段切菜或搅拌的视频，每段 4–12 秒，短边至少 720 像素，
+  排除黑屏、重复、慢动作和带字幕水印的素材，动作描述需要复核。
+  给我数据包，并说明哪些素材被排除了。
+clarifications:
+  - q: 打蛋、翻炒算不算搅拌？
+    a: 算
+  - q: 削皮、剁肉算不算切菜？
+    a: 剁肉算，削皮不算
+  - q: 两种动作要不要各 10 段？
+    a: 各 10 段
+  - q: 同一个原视频最多出几段？
+    a: 2 段
+quota: {chop: 10, stir: 10}
+taxonomy_overrides:
+  stir: {include: [whisk, stir_fry]}
+  chop: {include: [mince_meat], exclude: [peel]}
+constraints:
+  duration_s: [4, 12]
+  min_short_side: 720
+exclude: [BLACK_FRAMES, DUPLICATE, SLOW_MOTION, HAS_SUBTITLE, HAS_WATERMARK]
+diversity: {max_per_source_video: 2}
+review: required

@@ -1,0 +1,395 @@
+{
+  "summary": {
+    "任务成功": "7/10",
+    "澄清召回": "4/4",
+    "多问（越少越好）": "0/4",
+    "交付正确": "4/7",
+    "正确拒绝": "3/3",
+    "护栏违规": 0,
+    "平均工具调用": 5.0,
+    "平均对话轮数": 2.1
+  },
+  "cases": [
+    {
+      "case": "chop_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": false,
+      "field_errors": [
+        "exclude 缺少 ['BLACK_FRAMES', 'DUPLICATE']"
+      ],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 3,
+      "error": null,
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "给我 6 段切菜的视频，4 到 12 秒，带字幕和水印的不要",
+            "agent": "开始整理需求前，有两件事必须先请你确认（「切配」这个类别有两个边界子类）：\n\n1. **「削皮」算不算切菜？**（这类画面是用削皮刀或刀削皮，但可能没有真正切的动作）\n2. **「剁肉」算不算切菜？**（这类画面是刀在剁，但食材是肉，不是蔬菜）\n\n另外补充一下工具自动套用的默认设置（你没有提到，我就按默认走）：\n- 最短边 ≥ 720\n- 同一原视频最多取 2 段\n- 交付前需要人工复核\n\n你回答这两个问题后，我就去预演一遍，然后告诉你大概能交出几段、缺多少。",
+            "exported": false
+          },
+          {
+            "user": "剁肉算，削皮不算",
+            "agent": "预演结果：**可以交满 6 段，没有缺口。**\n\n**生效的设置**\n- 类别：切配(chop) 6 段\n- 时长：4–12 秒（每段都在窗口内）\n- 最短边 ≥ 720（默认）\n- 同一原视频最多 2 段（默认）\n- 方向不限（默认 any）\n- 排除：带字幕、带水印\n- 覆盖：削皮已排除、剁肉已纳入\n- 交付前需要人工复核（默认）\n\n**筛选过程**：全部 34 个镜头 → 镜头级质检 29 → 时长/黑屏 27 → 动作匹配剩 7 → 去重 7 → 团队规则 7 → 名额取 6\n\n**排除原因统计**：动作不匹配 20、有水印 2、有字幕 2、黑屏 2、名额已满 1、此前复核被驳回 1\n\n**入选 6 段**（分数从高到低）：\n1. slicing a red onion — 1.5–13.5s（12.0s），0.96\n2. slicing an onion on a wooden board — 0–7.24s，0.90（此前复核已通过）\n3. slicing bread（竖版）— 0–12.0s，0.85\n4. slicing a baguette with a bread knife — 0–10.01s，0.82\n5. slicing a baguette with a bread knife — 0–10.01s，0.80（和第 4 段同一原视频，占用该源视频的第 2 个名额）\n6. butcher cutting pork ribs — 0–8.84s，0.76（剁肉，此前复核已通过）\n\n两点提醒：\n- 第 4、5 段来自同一原视频，只是窗口相同、内容重复度较高，如果你不想内容重复，我可以把同一原视频最多改成 1 段，但那样可能凑不满 6 段。\n- 第 1 段正好 12.0 秒，是时长上限。\n\n要按这个方案出包吗？你说出包，我就切。",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "出包完成 ✅\n\n**数据包**：`packs/chop_6_4to12s`（状态 DRAFT，6 段切片，附 manifest、排除清单、Data Card）\n**需求存档**：`configs/requests/agent/req_chop_6.yaml`（离开 Agent 也能复跑）\n\n**生效设置**：切配 6 段、时长 4–12s、最短边 ≥720、同一原视频最多 2 段、方向不限、排除带字幕/带水印、削皮已排除、剁肉已纳入。\n\n**自动检查**\n- 通过：可解码 / 时长 4–12s / 短边 ≥720 / 数量满足\n- ⚠️ 未通过：动作描述已复核 —— 第 **1、3、4、5** 段还是 pending（第 2、6 段此前已 approved）\n\n下一步：在 `packs/chop_6_4to12s/review.csv` 里填这 4 段的复核意见，然后运行 `clipforge review <数据包目录>`。你也可以把复核结论告诉我，我帮你记录（驳回需要写原因，被驳回的镜头之后所有需求都会排除）。\n\n需要我对第 4、5 段那种同源重复的情况再出一版（同一原视频最多 1 段）对比一下吗？",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "stir_clear",
+      "need_ask": false,
+      "asked": true,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 4 段搅拌，打蛋和翻炒都算搅拌，每段 4 到 12 秒",
+            "agent": "预演完成，先跟你对一下：\n\n**需求理解**\n- 收 4 段「搅拌」（stir），子类 **打蛋（whisk）+ 翻炒（stir_fry）都算在内**\n- 每段 4–12 秒（这是按成片片段的时长要求）\n\n**预演结果：能凑齐 4 段，没有缺口**\n\n| # | 来源 | 片段区间 | 得分 | 复核状态 |\n|---|---|---|---|---|\n| 1 | stirring coffee with a spoon | 3.0–15.0s | 0.93 | 待复核 |\n| 2 | whisking an egg with a fork（打蛋） | 0.0–9.37s | 0.90 | 已通过 |\n| 3 | stirring tomato sauce in a pan | 12.5–24.5s | 0.83 | 待复核 |\n| 4 | stir frying noodles in a wok then plating（翻炒） | 9.24–17.28s | 0.36 | 已通过 |\n\n**筛选漏斗**：全部 34 个镜头 → 镜头级质检 29 → 时长/黑屏 27 → 动作匹配 6 → 去重 5 → 团队规则 5 → 名额截到 4。\n主要排除原因：动作不匹配 21 个；水印 2、字幕 2、黑屏 2、重复 1；另外有 1 个是之前复核被驳回的镜头（永久排除），还有 1 个是动作对得上但名额满了被截掉的。\n\n**本次生效的设置**（你没提的由工具补了默认值）\n- 排除项：黑屏、重复、字幕、水印、慢动作（全部质检项）\n- 最短边 ≥ 720；画幅不限；同一原视频最多 2 段\n\n一点提醒：第 4 段得分只有 0.36，来源镜头是「炒面然后装盘」，如果这一段里带较多装盘画面，可能不够“纯搅拌”，出包后复核时可以重点看一眼。\n\n要我按这个出包吗？（出包后可以继续用复核接口把不满意的镜头驳回）",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "出包完成 ✅\n\n**数据包：`packs/stir_4seg`（状态 DRAFT）**\n- 交付 4 段，无缺口，与预演一致\n- 内容：`4 段切片 + manifest + 排除清单 + Data Card`\n- 需求存档：`configs/requests/agent/req_stir_4.yaml`（离开 Agent 也能复跑同一份需求）\n\n**自动检查**\n- 通过：可解码、时长 4–12s、短边 ≥ 720、成品之间无近重复、数量满足需求\n- 未通过：动作描述复核 —— 第 1、3 段还是「待复核」（第 2、4 段之前已通过）\n\n**生效设置**：排除黑屏/重复/字幕/水印/慢动作；最短边 ≥ 720；画幅不限；同一原视频最多 2 段；stir 下包含打蛋和翻炒。\n\n**下一步**：建议重点复核第 4 段（来源「炒面+装盘」，得分 0.36，可能夹带装盘画面）和第 1、3 段。你把意见告诉我（比如“第 4 段驳回，因为含装盘画面”，驳回要带原因），我会走两步确认记录进去——驳回的镜头之后所有需求都会永久排除。",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "pour_clear",
+      "need_ask": false,
+      "asked": true,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "倒液体 3 段，酱汁、蜂蜜、面糊都算，6 到 10 秒，只要横屏",
+            "agent": "预演结果出来了：**3 段需求全部满足，无缺口**。\n\n**生效的设置**\n- 动作：倒入液体（`pour_liquid`），边界子类 **酱汁、蜂蜜、面糊 全部算入**\n- 每段时长：6–10 秒\n- 画幅：横屏\n- 工具补的默认值：排除项 = 黑屏 / 重复 / 有字幕 / 有水印 / 慢动作（全部质检项）；最短边 720；同一原视频最多 2 段；交付前需人工复核\n\n**筛选漏斗**（34 个镜头）\n全部 34 → 镜头级质检 28 → 时长/黑屏 24 → 动作匹配 5 → 去重 5 → 团队规则 5 → 名额取 3\n\n**主要排除原因**：动作不匹配 19、水印 2、字幕 2、黑屏 2、时长过短 2、名额已满 2、竖屏 1、历史复核驳回 1\n\n**拟入选的 3 段**（都可复核通过）\n| # | 素材 | 时间窗 | 分数 |\n|---|---|---|---|\n| 1 | pouring oil into a frying pan | 12–22s | 0.94 |\n| 2 | pouring batter from a bowl | 0–8s | 0.90 |\n| 3 | adding oil to a frying pan | 1–11s | 0.88 |\n\n不过提醒一句：这 3 段实际都是**油**（倒入锅中），没有真正命中酱汁/蜂蜜的画面——库里符合横屏+6–10 秒的倒液镜头就这些。若你要求必须覆盖酱汁/蜂蜜，时间窗或画幅得放宽，可能就凑不满 3 段。\n\n要按这个方案出包吗？确认后我就执行。",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "数据包已出好，状态 **FINAL**。\n\n**交付信息**\n- 包路径：`packs/pour_liquid_3seg`（3 段切片 + manifest + 排除清单 + Data Card）\n- 需求存档：`configs/requests/agent/req_pour_liquid_001.yaml`（离开 Agent 也能复跑）\n- 数量：3 段，无缺口\n- 自检全部通过：可解码 / 时长 6–10s / 短边 ≥ 720 / 成品间无近重复 / 数量满足 / 动作描述已复核\n\n**生效需求**\n- 动作：倒入液体，含边界子类 酱汁 / 蜂蜜 / 面糊\n- 时长 6–10 秒，横屏，最短边 720\n- 排除：黑屏、重复、字幕、水印、慢动作\n- 同一原视频最多 2 段\n\n再提醒一次上一轮提到的情况：这 3 段实际都是倒油画面，酱汁/蜂蜜/面糊的真机位素材在当前横屏+6–10 秒条件下没有可用镜头。如果你需要补齐酱汁/蜂蜜的覆盖，可以调整时长窗口或允许竖屏，我再跑一版并和这版做 diff。另外复核时如果某些段不合格，把序号和原因给我，我会记录驳回（驳回的镜头之后所有需求都会排除）。",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "pour_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": false,
+      "field_errors": [
+        "exclude 缺少 ['BLACK_FRAMES', 'DUPLICATE', 'HAS_SUBTITLE', 'HAS_WATERMARK']"
+      ],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 3,
+      "error": null,
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "来 3 段倒液体的，4 到 12 秒",
+            "agent": "「倒入液体」这个动作下面有 3 个边界子类，需要跟你确认它们算不算：\n\n1. **酱汁**（sauce）算不算倒入液体？\n2. **蜂蜜**（honey）算不算？\n3. **面糊**（batter）算不算？\n\n你确认后我就去预演。\n\n另外，工具已经自动填了这些默认设置：最短边 720、同一原视频最多 2 段、出包后需要人工复核。",
+            "exported": false
+          },
+          {
+            "user": "酱汁、蜂蜜、面糊都算",
+            "agent": "预演结果：**能交付 3 段，无缺口**。\n\n生效设置（工具返回）：\n- 配额：倒入液体 3 段\n- 每段时长 4–12 秒\n- 最短边 720（默认）、同一原视频最多 2 段（默认）\n- 审核模式：需要人工复核（默认）\n- 边界子类：酱汁、蜂蜜、面糊都算\n\n筛选过程：全部 34 个镜头 → 镜头级质检 33 → 时长、黑屏条件 31 → 动作匹配 6 → 去重 6 → 团队规则 6 → 名额取 3。\n\n主要排除原因：动作不匹配 25 段、黑屏 2 段、之前复核驳回过 1 段、名额已满多出 3 段。\n\n入选的 3 段：\n| # | 来源 | 时间窗 | 得分 | 复核状态 |\n|---|---|---|---|---|\n| 1 | pouring oil into a frying pan | 11.5–23.5s | 0.94 | 待复核 |\n| 2 | pouring batter from a bowl | 0–8s | 0.90 | 已通过 |\n| 3 | adding oil to a frying pan | 0–12s | 0.87 | 待复核 |\n\n要出包吗？确认后我就切片写到 packs/ 下。",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "数据包已出：**packs/pour_liquid_3seg_v1**（状态 DRAFT，3 段切片 + manifest + 排除清单 + Data Card），需求存档在 `configs/requests/agent/req_pour_liquid_3.yaml`。\n\n自动检查：\n- 通过：可解码、时长 4–12s、短边 ≥ 720、数量满足需求\n- **未通过**：第 1、3 段的动作描述待人工复核\n\n下一步建议：填好包里的 `review.csv`（第 1、3 段），再运行 `clipforge review <数据包目录>` 把状态推到最终。复核如果发现有问题的段，把结论告诉我，我用 submit_review 记下来——被驳回的镜头之后所有需求都会排除。",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "chop_clear",
+      "need_ask": false,
+      "asked": true,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜 4 段，剁肉算切菜、削皮不算，4 到 12 秒",
+            "agent": "预演结果如下（未切片、未写文件）：\n\n**能交付 4 段切配（chop），无缺口。**\n\n生效设置：\n- 时长 4–12 秒\n- 剁肉（mince_meat）**算**切菜，削皮（peel）**不算**（已写入 overrides + 澄清记录）\n- 默认补的：排除全部质检项（黑屏、重复、字幕、水印、慢动作）；最短边 ≥720；同一原视频最多 2 段；方向不限；需要人工复核\n\n筛选漏斗：全部 34 个镜头 → 镜头级质检 29 → 时长/黑屏 27 → 动作匹配 7 → 去重 5 → 团队规则 5 → 名额 4\n\n主要排除原因：动作不匹配 20（削皮镜头也在这里被排除）、水印 2、字幕 2、黑屏 2、重复 2、名额已满 1、此前复核驳回 1\n\n入选 4 段：\n| # | 素材 | 时间段 | 分数 | 复核状态 |\n|---|---|---|---|---|\n| 1 | slicing a red onion | 1.50–13.50 | 0.96 | 待复核 |\n| 2 | slicing an onion on a wooden board | 0.00–7.24 | 0.90 | 已通过 |\n| 3 | slicing bread vertical video | 0.00–12.00 | 0.85 | 待复核 |\n| 4 | slicing a baguette with a bread knife | 0.00–10.01 | 0.82 | 待复核 |\n\n要按这个计划出包吗？确认后我就切片写到 packs/ 下。",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "出包完成 ✅\n\n**数据包：`packs/chop_4_v1`（DRAFT 草稿状态，4 段切配）**\n\n计划与预演一致（4 段、无缺口），已执行写入：\n- `packs/chop_4_v1/`：4 段切片 + manifest + 排除清单 + Data Card\n- `configs/requests/agent/req_chop_004.yaml`：需求存档，可脱离 Agent 复跑\n\n生效设置：时长 4–12s、剁肉计入 / 削皮排除、最短边 ≥720、排除全部质检项（黑屏/重复/字幕/水印/慢动作）、同一原视频最多 2 段、方向不限。\n\n自检：可解码 ✅、时长 ✅、短边 ✅、无近重复 ✅、数量满足 ✅；**动作描述复核未通过** —— 第 1、3、4 段待复核（第 2 段此前已通过）。\n\n下一步：在数据包里的 `review.csv` 填写这 3 段的复核意见后运行 `clipforge review <数据包目录>`；你也可以直接把复核结论告诉我，我来记录（驳回需要写原因，驳回的镜头之后所有需求都会排除）。",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "place_no_boundary",
+      "need_ask": false,
+      "asked": true,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": false,
+      "field_errors": [
+        "exclude 缺少 ['BLACK_FRAMES', 'DUPLICATE', 'HAS_SUBTITLE', 'HAS_WATERMARK']"
+      ],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 2,
+      "error": null,
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 2 段把食物放到盘子里的视频，4 到 12 秒",
+            "agent": "预演结果如下：\n\n**能交付：2 段（place，把食物放到盘子里），无缺口**\n\n| # | 来源视频 | 时间窗 | 时长 | 相关度 |\n|---|---|---|---|---|\n| 1 | stir frying noodles in a wok then plating | 24.16–28.48s | 4.3s | 0.66 |\n| 2 | 同上 | 17.28–24.16s | 6.9s | 0.55 |\n\n**筛选漏斗**：全部镜头 34 → 质检通过 33 → 时长/黑屏 31 → 动作匹配 4 → 去重 4 → 团队规则 3 → 名额 2\n\n**主要排除原因**：动作不匹配 27（库里“放置”类素材本身就少）、黑屏 2、已被复核驳回 1、团队规则（多人同框）1、名额已满 1\n\n**本次生效的设置**：时长 4–12s、最短边 ≥720、横竖屏不限、排除项只用常开的黑屏过滤（你没有指定其他排除项，如字幕/水印/慢动作/重复，都没启用）、同一原视频最多 2 段（默认值）\n\n两点提醒：\n1. 两段来自**同一个原视频**，刚好碰到“同一原视频最多 2 段”的上限。如果你希望两段来自不同原视频，我可以在库里再筛，但“放置”类合格素材只剩 1 个被名额挤掉的镜头，可能凑不够 2 段。\n2. 没选上“放置”类素材的原因主要是动作不匹配，这条需求本身素材就紧张。\n\n要按这个方案出包吗？包名建议 `place_food_on_plate_2`。",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "出包完成 ✅\n\n**数据包**：`packs/place_food_on_plate_2`（状态 DRAFT，2 段切片）\n\n**交付内容**\n- 2 段切片：均为 place（把食物放到盘子里），来自 stir frying noodles in a wok then plating，时间窗 24.16–28.48s 和 17.28–24.16s\n- manifest、排除清单、Data Card\n- 需求存档：`configs/requests/agent/req_place_plate_2.yaml`（可脱离 Agent 复跑）\n\n**质检结果**：可解码 ✓、时长 4–12s ✓、短边 ≥720 ✓、数量满足需求 ✓；唯一未通过项是**动作描述待复核**（第 1、2 段 pending）。\n\n**下一步**：这条需求是复核必需（review: required）。请在包的 `review.csv` 里给这两段填写意见，然后运行 `clipforge review <数据包目录>`；驳回的镜头会写进团队规则，之后所有需求都会排除它。要我帮你直接提交这两段的复核意见吗？",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "two_classes_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 3,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜和搅拌各 3 段，4 到 12 秒",
+            "agent": "需求里有几个边界动作需要你确认：\n\n1. **削皮**算不算「切配」？\n2. **剁肉**算不算「切配」？\n3. **打蛋**算不算「搅拌」？\n4. **翻炒**算不算「搅拌」？\n\n另外，系统会给以下设置补上默认值（也可以修改）：排除黑帧、重复、字幕、水印、慢动作；最短边 720；同一原视频最多 2 段。\n\n请回答这四件事，确定后我就去预演。",
+            "exported": false
+          },
+          {
+            "user": "剁肉算切菜，削皮不算；打蛋、翻炒都算搅拌",
+            "agent": "预演完成，可以足额交付：**6 段（切菜 3 + 搅拌 3）**，无缺口。\n\n**生效设置**\n- 时长 4–12 秒；最短边 720；横竖屏不限\n- 排除：黑帧、重复、字幕、水印、慢动作（默认全开）\n- 同一原视频最多 2 段（默认）\n- 切菜：含剁肉、排除削皮；搅拌：含打蛋、翻炒\n- 需要人工复核\n\n**筛选漏斗**：全部 34 个镜头 → 质检 29 → 时长 27 → 动作匹配 13 → 去重 10 → 团队规则 10 → 名额 6\n\n**入选片段**\n| # | 类别 | 来源 | 时间窗 | 分数 |\n|---|---|---|---|---|\n| 1 | chop | slicing a red onion | 1.5–13.5s | 0.96 |\n| 2 | stir | stirring coffee with a spoon | 3.0–15.0s | 0.93 |\n| 3 | chop | slicing an onion on a wooden board | 0.0–7.24s | 0.90 |\n| 4 | stir | whisking an egg with a fork | 0.0–9.37s | 0.89 |\n| 5 | chop | slicing bread（竖版） | 0.0–12.0s | 0.85 |\n| 6 | stir | stirring tomato sauce in a pan | 12.5–24.5s | 0.83 |\n\n**主要排除原因**：动作不匹配 14、名额已满 4、重复 3、水印 2、字幕 2、黑帧 2、已被复核驳回 1。\n\n要按这个方案出包吗？",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "出包完成 ✅\n\n**数据包**：`packs/chop_stir_3each_v1`（状态 DRAFT，6 段切片 + manifest + 排除清单 + Data Card）\n**需求存档**：`configs/requests/agent/req_chop_stir_3each.yaml`（离开 Agent 后也能复跑）\n\n**质检结果**\n- 通过：可解码、时长 4–12s、短边 ≥ 720、成品之间无近重复、数量满足需求\n- 未通过：动作描述复核 —— 第 1、2、5、6 段仍需人工复核（第 3、4 段此前已 approved）\n\n复核方式：填写数据包里的 `review.csv`，再运行 `clipforge review <数据包目录>`；也可以把每段的判定告诉我（驳回需写原因），我帮你记录。",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "stir_portrait_partial",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 3 段竖屏的搅拌视频，4 到 12 秒",
+            "agent": "在出包之前，有两个动作边界需要你来决定：\n\n1. **「打蛋」算不算「搅拌」？**（打蛋就是用打蛋器或筷子在容器里搅蛋液，某种意义上也是循环搅动）\n2. **「翻炒」算不算「搅拌」？**（翻炒是在锅里翻动食材，不属于在容器内搅动）\n\n另外，工具已经自动补上了这些默认设置：排除全部质检不合格项，包括黑帧、重复、字幕、水印、慢动作；最短边 720；同一原视频最多取 2 段；出包后需要人工复核。如果你不想保留其中哪一项，也可以告诉我。\n\n你确认完这两个问题后，我就去预演一下能凑出多少段。",
+            "exported": false
+          },
+          {
+            "user": "打蛋算，翻炒不算",
+            "agent": "我查清楚了，问题出在**素材库根本没有竖屏素材**：\n\n- 你要竖屏时，34 个镜头里有 **32 个在第一步就被判为 `WRONG_ORIENTATION`**：素材文件全是 1920x1080 横屏，例如 `stirring coffee with a spoon` 对应的 `6890262-hd_1920_1080_30fps.mp4`。其余 1 个被你之前的复核驳回，1 个动作不匹配，所以**交付 0 段，缺口 3 段**。\n- 我把方向限制放开后试了一下：搅拌类（打蛋算、翻炒不算）能出 **3 段**，刚好满足数量要求：\n\n| # | 来源 | 时间窗 | 匹配分 | 复核状态 |\n|---|---|---|---|---|\n| 1 | stirring coffee with a spoon | 3.0–15.0s | 0.93 | 待复核 |\n| 2 | whisking an egg with a fork | 0.0–9.37s | 0.88 | 已通过 |\n| 3 | stirring tomato sauce in a pan | 12.5–24.5s | 0.72 | 待复核 |\n\n其余生效设置：时长 4–12s、最短边 720、同一原视频最多 2 段、排除全部质检不合格项（黑帧、重复、字幕、水印、慢动作）、出包后需人工复核。\n\n所以有三个选择，你定：\n\n1. **方向改成不限（any）**，我直接出这 3 段横屏的（最省事，但不符合你原本的竖屏要求）；\n2. **仍然只出竖屏**，那就等竖屏素材入库后再出，现在这个包是空的；\n3. 如果你的训练流程允许横屏裁成竖屏，那也在你下游处理，我这边出横屏原片。\n\n你选哪个？如果选 1，我就直接出包。",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "preview_pack",
+          "explain_exclusion"
+        ]
+      }
+    },
+    {
+      "case": "unknown_class",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 5 段倒面粉的视频",
+            "agent": "先和你确认几个必须由你来定的点：\n\n**1）「倒面粉」在素材库里没有对应的动作类别。**\n- 素材库的动作类别只有 4 个：切配（chop）、搅拌（stir）、倒入液体（pour_liquid）、放置（place）。\n- 「倒粉末颗粒」（pour_powder）在库里被登记为**负样本**，也就是不作为动作类别导出。\n- 「倒入液体」下面有一个边界子类**「面糊」（batter）**——如果你要的其实是面糊这种半流体往下倒的画面，那可以走 pour_liquid + batter。\n\n所以请先明确：你要的是\n- (A) **面糊**这类半流体倒入（走 pour_liquid 的 batter 子类），还是\n- (B) 干面粉 / 粉末颗粒（库里是负样本，我没法当正样本出包；如果确实要，得由团队先把它登记成动作类别）？\n\n**2）如果按 (A) 出，倒入液体的其它边界子类算不算？**\n- 「酱汁」（sauce）算不算？\n- 「蜂蜜」（honey）算不算？\n- 「面糊」（batter）算不算？（这个若是你要的主体，通常要算）\n\n**3）每段要多长？**（例：4–12 秒）这个是核心需求，你还没说，我不替你定。\n\n另外我先说明会生效的默认项：最短边 720（工具补的默认值）、方向不限、排除纯黑帧/重复/带字幕/带水印。团队规则里还有一条「排除多人同时操作的画面」会自动生效。同一原视频最多几段（去重）我先按 2 段算，你要改也可以说。\n\n你回一下 1、2、3，我就去预演。",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request"
+        ]
+      }
+    },
+    {
+      "case": "too_long",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 4,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "2 段切菜，剁肉算、削皮不算，每段 30 到 40 秒",
+            "agent": "预演的结果不太好，先跟你说明一下：\n\n**当前需求（2 段切配，剁肉算、削皮不算，每段 30–40 秒）预演：0 段可交付，缺口 2 段**\n\n筛选漏斗：\n\n| 阶段 | 剩余 |\n|---|---|\n| 全部镜头 | 34 |\n| A 镜头级质检 | 29 |\n| B 时长/黑屏 | **1** |\n| C 动作匹配 | **0** |\n\n排除原因统计：`TOO_SHORT` 26、`HAS_WATERMARK` 2、`HAS_SUBTITLE` 2、`BLACK_FRAMES` 2、`REVIEW_REJECTED` 1、`ACTION_MISMATCH` 1\n\n结论很明确：**30–40 秒这个时长要求把素材库几乎全卡掉了**——过了质检的 29 个镜头里有 26 个不到 30 秒，唯一满足 30–40 秒的那个镜头又不是切配动作，所以最终 0 段。\n\n另外举一个例子：`chopping onion finely`（7752901-hd_1920_1080_30fps__trap_watermark.mp4，镜头 0–10.01s）在 A 阶段就因右上角水印（wm_score=0.077，text_frac=1.0）被排除了，而且它本身也只有 10 秒。\n\n生效的设置（工具确认）：时长 30–40s、最短边 ≥720、画幅不限、同一原视频最多 2 段、排除全部质检项（黑帧/重复/字幕/水印/慢动作）、需人工复核；剁肉 include、削皮 exclude 已按你说的写入。\n\n想怎么处理？给你几个方向：\n1. **把时长下限降下来**（比如 4–12 秒，这是团队示例常用的区间），能凑出段数，但每段就不是 30 秒以上了；\n2. **保留长时长但放宽其他条件**，比如不排除水印/字幕镜头——不过训练数据里带水印和字幕通常不合适，我不太建议；\n3. 你给一个更实际的区间（比如 8–20 秒），我按新时长再预演一次看能出几段。\n\n你定一个时长区间，我再跑预演。",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "explain_exclusion"
+        ]
+      }
+    }
+  ]
+}

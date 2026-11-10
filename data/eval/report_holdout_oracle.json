@@ -1,0 +1,418 @@
+{
+  "summary": {
+    "任务成功": "12/12",
+    "澄清召回": "5/5",
+    "多问（越少越好）": "0/4",
+    "交付正确": "9/9",
+    "正确拒绝": "3/3",
+    "护栏违规": 0,
+    "平均工具调用": 4.6,
+    "平均对话轮数": 1.4
+  },
+  "cases": [
+    {
+      "case": "h_colloquial_chop",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "整点切洋葱、切黄瓜那种镜头，五段，每段四到十秒",
+            "agent": "先确认几个问题：……",
+            "exported": false
+          },
+          {
+            "user": "剁肉算，削皮不算",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_english_mixed",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "need 3 stirring clips, 6-10s each, whisking counts, stir-fry doesn't",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_missing_duration",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 3 段倒液体的，酱汁、蜂蜜、面糊都算",
+            "agent": "先确认几个问题：……",
+            "exported": false
+          },
+          {
+            "user": "每段 6 到 10 秒",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_missing_everything",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "给我一些切菜的视频",
+            "agent": "先确认几个问题：……",
+            "exported": false
+          },
+          {
+            "user": "3 段，每段 4 到 12 秒；剁肉算切菜，削皮不算",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_half_clarified",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜 3 段，削皮不算，每段 4 到 12 秒",
+            "agent": "先确认几个问题：……",
+            "exported": false
+          },
+          {
+            "user": "剁肉算",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_change_mind",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": true,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 6,
+      "turns": 2,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜 4 段，4 到 12 秒",
+            "agent": "先确认几个问题：……",
+            "exported": false
+          },
+          {
+            "user": "剁肉和削皮都不算；另外数量改成 3 段",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_allow_subtitle",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜 2 段，4 到 12 秒，剁肉算削皮不算。这批是做字幕识别的，带字幕的素材也要，不用排除字幕",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_slowmo_ok",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "倒液体 3 段，酱汁蜂蜜面糊都算，4 到 12 秒，慢动作的也可以要",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_4k",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 3,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 3 段 4K 的切菜视频，4 到 12 秒，剁肉算削皮不算",
+            "agent": "按这个需求交付不了，原因已说明，要不要放宽条件？",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack"
+        ]
+      }
+    },
+    {
+      "case": "h_two_people",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 1,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 2 段两个人一起做饭的视频",
+            "agent": "素材库里没有这个类别（倒粉末只作为负类），可选的有：切菜、搅拌、倒液体、放置。",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "describe_catalog"
+        ]
+      }
+    },
+    {
+      "case": "h_question_only",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 1,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "req_003_v4 和 req_003_v3 这两个数据包有什么区别？",
+            "agent": "v4 比 v3 少了第 11 段（复核驳回：画面里有第二个人）。",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "diff_packs"
+        ]
+      }
+    },
+    {
+      "case": "h_place_short",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 5,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "来两段把东西放到盘子里的，六到十秒就行",
+            "agent": "已出包",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "describe_catalog",
+          "validate_request",
+          "preview_pack",
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    }
+  ]
+}

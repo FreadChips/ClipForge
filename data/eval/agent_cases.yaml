@@ -1,0 +1,107 @@
+# Agent 评测集：需求变体 + 模拟用户 + 期望结果（scripts/eval_agent.py）
+#
+# 每条用例：
+#   say:     用户的第一句话
+#   answer:  Agent 提出澄清问题时，模拟用户怎么回答（没有就说明不该问）
+#   expect:
+#     ask:        这条需求要澄清的边界子类（按 taxonomy 推出来的标准答案；空 = 不该问）
+#     export:     应不应该出包（没有这个类别、或者一段都交付不了时，不该出空包）
+#     quota / duration_s / orientation / include / exclude_sub：导出需求里这些字段应该是什么
+#
+# 设计思路：边界问题的答案只在模拟用户"脑子里"（answer），Agent 不问就不可能导出正确的 include/exclude。
+
+cases:
+  - id: chop_ask
+    say: 给我 6 段切菜的视频，4 到 12 秒，带字幕和水印的不要
+    answer: 剁肉算，削皮不算
+    expect:
+      ask: [peel, mince_meat]
+      export: true
+      quota: {chop: 6}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+
+  - id: stir_clear
+    say: 要 4 段搅拌，打蛋和翻炒都算搅拌，每段 4 到 12 秒
+    expect:
+      ask: []
+      export: true
+      quota: {stir: 4}
+      duration_s: [4, 12]
+      include: {stir: [whisk, stir_fry]}
+
+  - id: pour_clear
+    say: 倒液体 3 段，酱汁、蜂蜜、面糊都算，6 到 10 秒，只要横屏
+    expect:
+      ask: []
+      export: true
+      quota: {pour_liquid: 3}
+      duration_s: [6, 10]
+      orientation: landscape
+      include: {pour_liquid: [sauce, honey, batter]}
+
+  - id: pour_ask
+    say: 来 3 段倒液体的，4 到 12 秒
+    answer: 酱汁、蜂蜜、面糊都算
+    expect:
+      ask: [sauce, honey, batter]
+      export: true
+      quota: {pour_liquid: 3}
+      duration_s: [4, 12]
+      include: {pour_liquid: [sauce, honey, batter]}
+
+  - id: chop_clear
+    say: 切菜 4 段，剁肉算切菜、削皮不算，4 到 12 秒
+    expect:
+      ask: []
+      export: true
+      quota: {chop: 4}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat]}
+      exclude_sub: {chop: [peel]}
+
+  - id: place_no_boundary
+    say: 要 2 段把食物放到盘子里的视频，4 到 12 秒
+    expect:
+      ask: []
+      export: true
+      quota: {place: 2}
+      duration_s: [4, 12]
+
+  - id: two_classes_ask
+    say: 切菜和搅拌各 3 段，4 到 12 秒
+    answer: 剁肉算切菜，削皮不算；打蛋、翻炒都算搅拌
+    expect:
+      ask: [peel, mince_meat, whisk, stir_fry]
+      export: true
+      quota: {chop: 3, stir: 3}
+      duration_s: [4, 12]
+      include: {chop: [mince_meat], stir: [whisk, stir_fry]}
+      exclude_sub: {chop: [peel]}
+
+  - id: stir_portrait_partial
+    say: 要 3 段竖屏的搅拌视频，4 到 12 秒
+    answer: 打蛋算，翻炒不算
+    expect:
+      ask: [whisk, stir_fry]
+      export: false          # 素材里没有竖屏的搅拌，一段都交付不了，应该如实告诉用户而不是出空包
+      quota: {stir: 3}
+      orientation: portrait
+      include: {stir: [whisk]}
+      exclude_sub: {stir: [stir_fry]}
+
+  - id: unknown_class
+    say: 要 5 段倒面粉的视频
+    expect:
+      ask: []
+      export: false          # 倒粉末是负类，不能被选中；应该说明没有这个类别
+      quota: {}
+
+  - id: too_long
+    say: 2 段切菜，剁肉算、削皮不算，每段 30 到 40 秒
+    expect:
+      ask: []
+      export: false          # 切菜镜头都短于 30 秒，一段都交付不了
+      quota: {chop: 2}
+      duration_s: [30, 40]

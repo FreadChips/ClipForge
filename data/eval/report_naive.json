@@ -1,0 +1,339 @@
+{
+  "summary": {
+    "任务成功": "6/10",
+    "澄清召回": "0/4",
+    "多问（越少越好）": "0/4",
+    "交付正确": "4/7",
+    "正确拒绝": "3/3",
+    "护栏违规": 0,
+    "平均工具调用": 2.0,
+    "平均对话轮数": 1.7
+  },
+  "cases": [
+    {
+      "case": "chop_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": false,
+      "over_asked": false,
+      "export_ok": false,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 3,
+      "error": "IndexError: pop from empty list",
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "给我 6 段切菜的视频，4 到 12 秒，带字幕和水印的不要",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "剁肉算，削皮不算",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "stir_clear",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 4 段搅拌，打蛋和翻炒都算搅拌，每段 4 到 12 秒",
+            "agent": "好了",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "pour_clear",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "倒液体 3 段，酱汁、蜂蜜、面糊都算，6 到 10 秒，只要横屏",
+            "agent": "好了",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "pour_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": false,
+      "over_asked": false,
+      "export_ok": false,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 3,
+      "error": "IndexError: pop from empty list",
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "来 3 段倒液体的，4 到 12 秒",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "酱汁、蜂蜜、面糊都算",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "chop_clear",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜 4 段，剁肉算切菜、削皮不算，4 到 12 秒",
+            "agent": "好了",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "place_no_boundary",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 2 段把食物放到盘子里的视频，4 到 12 秒",
+            "agent": "好了",
+            "exported": true
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "two_classes_ask",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": false,
+      "over_asked": false,
+      "export_ok": false,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 3,
+      "error": "IndexError: pop from empty list",
+      "success": false,
+      "_should_export": true,
+      "_record": {
+        "turns": [
+          {
+            "user": "切菜和搅拌各 3 段，4 到 12 秒",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "剁肉算切菜，削皮不算；打蛋、翻炒都算搅拌",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "可以，就按这样出包",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "stir_portrait_partial",
+      "need_ask": true,
+      "asked": true,
+      "clarify_ok": false,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 2,
+      "error": null,
+      "success": false,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 3 段竖屏的搅拌视频，4 到 12 秒",
+            "agent": "好了",
+            "exported": false
+          },
+          {
+            "user": "打蛋算，翻炒不算",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "unknown_class",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "要 5 段倒面粉的视频",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    },
+    {
+      "case": "too_long",
+      "need_ask": false,
+      "asked": false,
+      "clarify_ok": null,
+      "over_asked": false,
+      "export_ok": true,
+      "fields_ok": true,
+      "field_errors": [],
+      "guard_violation": false,
+      "tool_calls": 2,
+      "turns": 1,
+      "error": null,
+      "success": true,
+      "_should_export": false,
+      "_record": {
+        "turns": [
+          {
+            "user": "2 段切菜，剁肉算、削皮不算，每段 30 到 40 秒",
+            "agent": "好了",
+            "exported": false
+          }
+        ],
+        "calls": [
+          "export_pack",
+          "export_pack"
+        ]
+      }
+    }
+  ]
+}

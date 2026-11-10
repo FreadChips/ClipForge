@@ -1,0 +1,20 @@
+request_id: agent_demo
+text: 要 8 段切菜，4-12 秒
+quota:
+  chop: 8
+taxonomy_overrides:
+  chop:
+    include:
+    - mince_meat
+    exclude:
+    - peel
+constraints:
+  duration_s:
+  - 4
+  - 12
+  min_short_side: 720
+exclude:
+- BLACK_FRAMES
+- DUPLICATE
+- HAS_SUBTITLE
+- HAS_WATERMARK

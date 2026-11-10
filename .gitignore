@@ -1,0 +1,19 @@
+.conda/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# 数据与产物不入库
+data/demo/raw/
+data/demo/originals/
+data/demo/originals_hires/
+data/stress/
+lake/
+packs/
+learn/
+models/
+
+# 本地密钥配置（模板见 .env.example）
+.env

@@ -1,0 +1,38 @@
+# 算子只输出"测量值"，阈值在选择阶段才使用：改阈值不需要重算
+lake: lake
+
+shots:
+  threshold: 3.0      # 当前帧差 / 邻域平均帧差
+  min_content: 12.0   # 帧差的绝对下限（HSV 0-255）
+  min_shot_s: 0.6
+
+ops:
+  - name: quality     # 逐采样点：亮度、黑屏、清晰度、冻帧
+  - name: overlay     # 角标水印（静态边缘）
+  - name: phash       # 近重复
+  - name: slowmo      # v0：来源标题关键词
+  - name: ocr         # 字幕（需要 rapidocr_onnxruntime）
+  - name: embed       # SigLIP 图像嵌入（需要 pip install -e ".[models]"，首次运行会下载约 800MB 权重）
+    params: {model: ViT-B-16-SigLIP, pretrained: webli, threads: 2}
+
+thresholds:
+  black_max_frac: 0.0        # 窗口内允许的黑屏/冻帧采样点比例
+  # 水印 = 像素证据 且 文字证据（同一个角）。阈值都是在 26 个真实视频 + 陷阱上校准的
+  watermark_score: 0.03      # 像素：静态边缘最多的角 - 第二多的角（真水印 0.063–0.077，误判最高 0.051）
+  watermark_text_frac: 0.8   # 文字：该角出现横向文字框的采样点比例（真水印 1.0，干净素材最高 0.47）
+  # 字幕 = 底部 + 横长条 + 水平居中 + 字够大，且持续出现
+  subtitle_bottom_frac: 0.3  # 有字幕行的采样点比例
+  subtitle_min_aspect: 3.0   # 框的宽高比（字幕 13–19，被误认成字的杯柄、肉块等 0.8–2.2）
+  subtitle_center_band: [0.3, 0.7]  # 框的水平中心范围（字幕约 0.5，左下角水印 0.09）
+  subtitle_min_text_h: 30    # 框高（按短边 720 折算的像素）。小字号陷阱实测 19–24，大字幕 36–59，
+                             # 30 两边各留余量：第一轮小字幕一定漏检 → 第二轮反馈后调到 16
+  dup_hamming: 12            # pHash 汉明距离 ≤ 它算重复。实测：近重复陷阱 6、10；同一连续镜头被黑屏切开的两段 12；
+                             # 同一视频不同机位 14；不同视频 ≥ 18。12 = 同一镜头算重复、不同机位不算
+  action_min_prob: 0.35      # 窗口内目标动作的平均概率
+
+action_model:
+  model: ViT-B-16-SigLIP
+  pretrained: webli
+  temperature: 50.0
+  pooling: max        # 类别内取最像的那句提示词（mean = 先平均成类别向量，画面差别大的子类会被稀释）
+                      # 实测（scripts/check_actions.py）：mean 22/31 → max 25/31

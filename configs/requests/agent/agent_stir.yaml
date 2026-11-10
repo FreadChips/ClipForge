@@ -1,0 +1,22 @@
+request_id: agent_stir
+text: 给我 4 段搅拌的视频，4 到 12 秒
+quota:
+  stir: 4
+constraints:
+  duration_s:
+  - 4
+  - 12
+  min_short_side: 720
+exclude:
+- BLACK_FRAMES
+- DUPLICATE
+- HAS_SUBTITLE
+- HAS_WATERMARK
+taxonomy_overrides:
+  stir:
+    include:
+    - whisk
+    - stir_fry
+clarifications:
+- q: 打蛋、翻炒算不算搅拌？
+  a: 都算

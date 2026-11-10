@@ -1,0 +1,98 @@
+# 动作分类说明（语义层）
+# - prompts: 零样本打分用的英文提示词（取平均作为类别向量）
+# - subtypes: 子类。落在 boundary 里的子类，需求没说清时 Agent 必须先澄清
+# - 需求里用 taxonomy_overrides 决定边界子类归入（include）还是排除（exclude）
+version: 3   # v2：改写 stir 的提示词；v3：新增 attributes（multi_person）
+
+classes:
+  chop:
+    zh: 切配
+    definition: 用刀在案板上切、剁、切片食材
+    prompts:
+      - a person chopping vegetables with a knife on a cutting board
+      - close-up of hands slicing food with a kitchen knife
+      - dicing an onion on a wooden board
+    subtypes:
+      peel:
+        zh: 削皮
+        prompts: [a person peeling a vegetable with a peeler, peeling skin off a potato]
+      mince_meat:
+        zh: 剁肉
+        prompts: [mincing meat with a cleaver on a chopping board]
+    boundary: [peel, mince_meat]
+
+  stir:
+    zh: 搅拌
+    definition: 用工具在容器内做循环搅动
+    # v2：倒入液体的提示词里有"杯子""平底锅"，模型主要认物体，搅咖啡、翻炒被判成倒液体。
+    # 竞争类别的提示词在物体上对齐（都提杯子、锅），让区别落在动作上
+    prompts:
+      - stirring soup in a pot with a spoon
+      - a person stirring ingredients in a bowl
+      - stirring a cup of coffee with a spoon
+    subtypes:
+      whisk:
+        zh: 打蛋
+        prompts: [whisking eggs in a bowl, beating eggs with a whisk]
+      stir_fry:
+        zh: 翻炒
+        prompts: [stir frying vegetables in a wok with a spatula, tossing food in a frying pan with a spatula]
+    boundary: [whisk, stir_fry]
+
+  pour_liquid:
+    zh: 倒入液体
+    definition: 液体或半流体从一个容器倒入另一个容器
+    prompts:
+      - pouring milk into a glass
+      - pouring coffee from a pot into a cup
+      - pouring oil into a frying pan
+    subtypes:
+      sauce:
+        zh: 酱汁
+        prompts: [pouring sauce over food]
+      honey:
+        zh: 蜂蜜
+        prompts: [pouring honey from a jar]
+      batter:
+        zh: 面糊
+        prompts: [pouring batter into a pan]
+    boundary: [sauce, honey, batter]
+
+  place:
+    zh: 放置
+    definition: 把食材或餐具放到盘子、案板或台面上
+    prompts:
+      - placing food on a plate
+      - a hand putting a garnish on a dish
+      - setting a bowl down on a table
+    subtypes: {}
+    boundary: []
+
+# 属性：画面"是不是"某种情况（是/否二选一），给团队规则用，例如 when: {attr: multi_person, cmp: "<", value: 0.8}
+# 和动作一样用缓存的图像向量做零样本判断：新增属性只需编码几句描述，不用重算任何算子。
+# 得分 = 窗口内"更像 positive 而不是 negative"的帧所占比例（0–1）
+attributes:
+  multi_person:
+    zh: 多人同时操作
+    positive:
+      - two people cooking together in a kitchen
+      - two pairs of hands working on the same dish
+      - a couple preparing food together
+    negative:
+      - one person's hands cooking
+      - a single cook preparing food alone
+      - close-up of one person's hands
+    # 实测（26 个视频）：两个明显多人的视频 1.00；单人素材最高 0.73（淋酱汁）。
+    # 已知漏检：画面外伸进来的半截手臂（13307747 搅牛奶锅），交给复核兜底
+
+# 负类：只用于判别，不会被选中
+negatives:
+  pour_powder:
+    zh: 倒粉末颗粒
+    prompts: [pouring flour into a bowl, pouring rice into a pot, pouring sugar into a cup]
+  idle:
+    zh: 无明显动作
+    prompts: [hands resting on a kitchen counter, an empty kitchen, a person standing in a kitchen]
+  plated:
+    zh: 成品展示
+    prompts: [a finished dish on a plate, food displayed on a table]

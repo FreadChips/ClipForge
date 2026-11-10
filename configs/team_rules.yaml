@@ -1,0 +1,12 @@
+# 团队规则：对所有需求自动生效，并写进每个数据包的 Data Card
+# 两种写法：
+#   when: {op: <算子>, field: <输出字段>, cmp: "<=", value: 2}   直接比算子的测量值
+#   when: {attr: <taxonomy 里的属性>, cmp: "<", value: 0.8}      比零样本属性得分（要交付的窗口里判为"是"的帧比例）
+# when 是"保留"的条件：不满足就以 TEAM_RULE:<id> 排除
+rules:
+  - id: no_multi_person
+    added_by: req_003
+    when: {attr: multi_person, cmp: "<", value: 0.8}
+    note: 排除多人同时操作的画面
+    # 0.8 依据实测分布：明显多人的视频 1.00，单人素材最高 0.73。
+    # 已知漏检：画面外伸进来的半截手臂（如 13307747），由复核兜底
