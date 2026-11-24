@@ -67,11 +67,11 @@ Windows、Python 3.11、纯 CPU 上开发和测试。下面的命令以 Windows 
 conda create -p ./.conda python=3.11 -y
 ./.conda/python.exe -m pip install -e ".[ocr,models,agent,dev]"
 ./.conda/python.exe scripts/fetch_watermark_model.py   # 水印模型，约 343MB，核对校验值后转成 safetensors
-./.conda/python.exe -m pytest -q                       # 用合成视频测试，不需要素材
+./.conda/python.exe -m pytest -q                       # 用合成视频测试：不需要素材，但要先有上面的水印模型
 ```
 
 - SigLIP 权重约 800MB，第一次计算时自动下载。报 `CAS Client Error` / `xorbs` 时，在命令前加 `HF_HUB_DISABLE_XET=1`。
-- 不想装模型：在 `configs/pipeline.yaml` 里把 `embed`、`wmvit` 设成 `enabled: false`，用 `configs/requests/demo_any.yaml` 跑通流程。
+- 不想装模型：在 `configs/pipeline.yaml` 的 `embed`、`wmvit` 下面各加一行 `enabled: false`（测试会跳过需要动作模型的 3 个），用 `configs/requests/demo_any.yaml` 跑通流程。
 
 ## 用法
 

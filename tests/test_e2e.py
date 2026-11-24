@@ -22,6 +22,10 @@ from clipforge.ops.quality import Quality
 
 from synth import make_video
 
+# 这几个测试要按动作筛选，没装 SigLIP 模型时跳过
+needs_embed = pytest.mark.skipif(not any(o["name"] == "embed" for o in PipelineConfig.load().enabled_ops()),
+                                 reason="embed 未启用（没装模型）")
+
 HAS_OCR = True
 try:
     import rapidocr_onnxruntime  # noqa: F401
@@ -136,8 +140,7 @@ def test_orientation(env):
     assert any(c.codes[0] == "WRONG_ORIENTATION" for c in sel.excluded)
 
 
-@pytest.mark.skipif(not any(o["name"] == "embed" for o in PipelineConfig.load().enabled_ops()),
-                    reason="embed 未启用（没装模型）")
+@needs_embed
 def test_team_rule_by_attribute(env):
     """按零样本属性写的团队规则：阈值设成不可能满足（< -1），到达规则阶段的候选都应被 TEAM_RULE 排除。"""
     rule = {"id": "t_attr", "when": {"attr": "multi_person", "cmp": "<", "value": -1}, "note": "测试"}
@@ -222,6 +225,7 @@ def test_review_withdraw(env):
     assert win["window_id"] not in st.reviews()[1]
 
 
+@needs_embed
 def test_agent_tools_guardrails(env):
     """Agent 工具层：没澄清会被要求先问；写操作两步确认；参数改了确认码失效；调用写审计日志。"""
     import shutil
@@ -286,6 +290,7 @@ def test_mcp_server_stdio(env):
     assert data["ok"] and "chop" in data["actions"]
 
 
+@needs_embed
 def test_agent_loop_guardrails(env):
     """Agent 循环（用回放预设调用的假模型，不需要 API Key）：写操作默认不执行、最大步数、未知工具。"""
     import shutil
