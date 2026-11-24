@@ -1,0 +1,78 @@
+request_id: req_003
+parent_pack: packs/r2
+text: '需求同第二轮。团队新规定：多人同时操作的画面不进训练集，按新规则重新出包。
+
+  '
+clarifications:
+- q: 打蛋、翻炒算不算搅拌？
+  a: 算
+- q: 削皮、剁肉算不算切菜？
+  a: 剁肉算，削皮不算
+- q: 两种动作要不要各 10 段？
+  a: 各 10 段
+- q: 同一个原视频最多出几段？
+  a: 2 段（第二轮改为 1 段）
+- q: 要不要统一画面方向？
+  a: 统一横屏
+- q: 同一个原视频的不同机位算重复吗？
+  a: 算，同一个原视频最多出 1 段
+- q: 酱汁、蜂蜜、面糊算不算倒液体？
+  a: 都算
+quota:
+  chop: 10
+  stir: 10
+  pour_liquid: 6
+  place: 3
+taxonomy_overrides:
+  stir:
+    include:
+    - whisk
+    - stir_fry
+  chop:
+    include:
+    - mince_meat
+    exclude:
+    - peel
+  pour_liquid:
+    include:
+    - sauce
+    - honey
+    - batter
+constraints:
+  duration_s:
+  - 6
+  - 10
+  min_short_side: 720
+  orientation: landscape
+exclude:
+- BLACK_FRAMES
+- DUPLICATE
+- SLOW_MOTION
+- HAS_SUBTITLE
+- HAS_WATERMARK
+diversity:
+  max_per_source_video: 1
+review: required
+resolved:
+  thresholds:
+    ocr_min_score: 0.7
+    ocr_min_chars: 2
+    text_frame_frac: 0.5
+    watermark_prob: 0.8
+    dup_hamming: 12
+    action_min_prob: 0.35
+  op_keys:
+    quality: v1
+    phash: v1
+    slowmo: v0
+    ocr: v3
+    wmvit: v1
+    embed: v1+3f40de
+  team_rules:
+  - id: no_multi_person
+    added_by: req_003
+    when:
+      attr: multi_person
+      cmp: <
+      value: 0.8
+    note: 排除多人同时操作的画面

@@ -16,7 +16,6 @@ ops:
     params: {model: ViT-B-16-SigLIP, pretrained: webli, threads: 2}
 
 thresholds:
-  black_max_frac: 0.0        # 窗口内允许的黑屏/冻帧采样点比例
   # 叠加文字：认出像样文字的采样点够多 → 按位置分成 HAS_SUBTITLE / HAS_WATERMARK；没有文字时才看水印模型
   ocr_min_score: 0.7         # 识别置信度下限
   ocr_min_chars: 2           # 去掉空白后至少几个字符

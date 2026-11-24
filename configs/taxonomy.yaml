@@ -1,5 +1,5 @@
 # 动作分类说明（语义层）
-# - prompts: 零样本打分用的英文提示词（取平均作为类别向量）
+# - prompts: 零样本打分用的英文提示词（有多句时取最像的一句）
 # - subtypes: 子类。落在 boundary 里的子类，需求没说清时 Agent 必须先澄清
 # - 需求里用 taxonomy_overrides 决定边界子类归入（include）还是排除（exclude）
 version: 3   # v2：改写 stir 的提示词；v3：新增 attributes（multi_person）

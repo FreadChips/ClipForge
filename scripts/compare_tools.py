@@ -1,6 +1,6 @@
 """自写规则 vs Data-Juicer，在 data/compare（make_compare_set.py 造的 A 组）上对比水印和字幕检测。
 
-自写的旧规则已退役，它的结果存在 data/eval/overlay_compare/a_old_rules.json（代码见 git 提交 1cafcdb）；
+自写的旧规则已退役，它的结果存在 data/eval/overlay_compare/a_old_rules.json（代码见 git 提交 cf3a754）；
 现在用的规则请跑 check_overlay.py。
 
   ./.venv-tools/Scripts/python.exe scripts/compare_tools.py dj # Data-Juicer（单独环境，模型放在 models/，离线运行）

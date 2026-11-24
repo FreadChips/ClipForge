@@ -1,0 +1,24 @@
+﻿shot_id,source,shot_span,window,stage,reasons,evidence
+s_319c7d99343c,child pouring milk into a glass,0.00-16.80,,A,HAS_SUBTITLE,文字「Today we are making a si」，100% 的采样点有，0% 在四角
+s_9e486861e6b5,chopping onion finely,0.00-10.01,,A,HAS_WATERMARK,文字「STOCKCLIP」，100% 的采样点有，100% 在四角
+s_ea46811d06f7,dicing cucumber with a chef knife,0.00-14.93,,A,HAS_SUBTITLE,文字「Today we are making a si」，100% 的采样点有，0% 在四角
+s_41cabb9299f3,slicing a red onion,0.00-14.00,,A,HAS_SUBTITLE,文字「Todayweareemakinggasimpl」，100% 的采样点有，0% 在四角
+s_5fb45dcbd431,stirring soup in a pot,0.00-11.96,,A,HAS_WATERMARK,文字「STOCKCLIP」，100% 的采样点有，100% 在四角
+s_a31d10ea3a7e,pouring batter from a bowl,8.00-11.96,,B,BLACK_FRAMES,"shot=3.96s < 4s, black_ratio=1.00"
+s_591f61ebc80c,slicing an onion on a wooden board,7.24-13.44,,B,BLACK_FRAMES,"longest_clean=0.0s, shot=6.2s, black_ratio=1.00"
+s_1720c286ceda,adding oil to a frying pan,0.00-16.98,4.50-16.50,C,ACTION_MISMATCH,"top=pour_liquid:0.78, stir=0.10"
+s_3ed15a42dcf7,child pouring flour into a bowl,0.00-19.02,0.00-12.00,C,ACTION_MISMATCH,"top=neg:pour_powder:0.63, stir=0.15"
+s_a016c385d887,couple cooking together in a kitchen,0.00-13.61,0.00-12.00,C,ACTION_MISMATCH,"top=neg:idle:0.67, chop=0.04"
+s_0f0bcac4214f,peeling a potato with a knife,0.00-21.12,0.00-12.00,C,ACTION_MISMATCH,"top=chop:peel:0.88, chop=0.10"
+s_48adef67181d,plating steak and grilled vegetables top view,0.00-28.12,1.00-13.00,C,ACTION_MISMATCH,"top=place:0.45, chop=0.20"
+s_89fc6f50480b,pouring batter from a bowl,0.00-8.00,0.00-8.00,C,ACTION_MISMATCH,"top=pour_liquid:0.90, stir=0.03"
+s_714c5d4e4cd7,pouring batter from a bowl,11.96-19.92,11.96-19.92,C,ACTION_MISMATCH,"top=pour_liquid:0.72, stir=0.12"
+s_98e30a7d4ba2,pouring coffee from a pot into a cup,0.00-20.42,8.00-20.00,C,ACTION_MISMATCH,"top=pour_liquid:0.84, stir=0.05"
+s_5ab237ed2fb5,pouring oil into a frying pan,0.00-24.09,3.50-15.50,C,ACTION_MISMATCH,"top=pour_liquid:0.73, stir=0.03"
+s_b4bbb8e20826,pouring sauce over dumplings,0.00-5.04,0.00-5.02,C,ACTION_MISMATCH,"top=pour_liquid:0.58, stir=0.05"
+s_f768808a60b5,stir frying noodles in a wok then plating,17.28-24.16,17.28-24.16,C,ACTION_MISMATCH,"top=place:0.55, stir=0.08"
+s_0694de696deb,stir frying noodles in a wok then plating,24.16-28.48,24.16-28.48,C,ACTION_MISMATCH,"top=place:0.65, chop=0.04"
+s_87ec19e77332,two people serving pasta from a pot onto plates,0.00-23.82,7.00-19.00,C,ACTION_MISMATCH,"top=place:0.49, stir=0.11"
+s_e9abb86a6f45,slicing a baguette with a bread knife,0.00-10.01,0.00-10.01,D,DUPLICATE_OF:s_37c3ac31de61,hamming=10
+s_9d7ab7708c90,slicing an onion on a wooden board,13.44-20.64,13.44-20.64,D,DUPLICATE_OF:s_f4cc02da9ce4,hamming=12
+s_6def4c64711a,stirring coffee with a spoon,0.00-20.22,2.50-14.50,D,DUPLICATE_OF:s_e1b9a7f6d017,hamming=6

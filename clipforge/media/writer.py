@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from fractions import Fraction
 from pathlib import Path
 
@@ -46,16 +46,6 @@ class VideoWriter:
 
     def __exit__(self, *exc) -> None:
         self.close()
-
-
-def write_frames(dst: str | Path, frames: Iterable[np.ndarray], fps: float, **kw) -> int:
-    it = iter(frames)
-    first = next(it)
-    with VideoWriter(dst, first.shape[1], first.shape[0], fps, **kw) as w:
-        w.write(first)
-        for img in it:
-            w.write(img)
-        return w.n
 
 
 def transform_video(src: str | Path, dst: str | Path, fn: FrameFn | None = None, *,

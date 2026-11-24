@@ -1,4 +1,4 @@
-# 代码导读：第 1 周骨架是怎么一步步搭起来的
+# 代码导读：一步一步是怎么搭起来的
 
 这份文档按**写代码的顺序**讲解已有代码。每一步都说明：
 1. 要解决什么问题；
@@ -102,7 +102,7 @@ print(probe("learn/a.mp4"))
 
 这是 pipeline 性能的关键，分两小步写。
 
-**3a. 先定义"帧规格"**：[clipforge/core/operator.py:21](../clipforge/core/operator.py:21) 的 `FrameSpec`，以及下面的 `FRAME_SPECS`：
+**3a. 先定义"帧规格"**：[clipforge/core/operator.py](../clipforge/core/operator.py) 的 `FrameSpec`，以及下面的 `FRAME_SPECS`：
 
 | 规格 | 帧率 | 短边 | 给谁用 |
 |---|---|---|---|
@@ -110,7 +110,7 @@ print(probe("learn/a.mp4"))
 | sem | 2 fps | 256 | 质检、水印、去重、嵌入 |
 | ocr | 0.5 fps | 720 | 字幕检测（字小，需要高分辨率） |
 
-**3b. 再写解码循环**：[clipforge/media/decode.py:49](../clipforge/media/decode.py:49) 的 `decode()`。核心在 [decode.py:65-75](../clipforge/media/decode.py:65)：
+**3b. 再写解码循环**：[clipforge/media/decode.py](../clipforge/media/decode.py) 的 `decode()`。核心在 [decode.py](../clipforge/media/decode.py)：
 
 ```python
 for frame in c.decode(st):                 # 视频只从头到尾解码一遍
@@ -124,7 +124,7 @@ for frame in c.decode(st):                 # 视频只从头到尾解码一遍
 
 **为什么这样写**：解码是视频处理里最贵的环节之一。如果每个算子各自打开视频解码一遍，6 个算子就要解码 6 遍。这里只解码一遍，每一帧按需缩放成不同规格分发出去。
 
-`FrameBundle.slice(start, end)`（[decode.py:30](../clipforge/media/decode.py:30)）用来把整段视频的帧切出某个镜头的部分。
+`FrameBundle.slice(start, end)`（[decode.py](../clipforge/media/decode.py)）用来把整段视频的帧切出某个镜头的部分。
 
 **验证**：
 
@@ -145,8 +145,8 @@ for k in b.times:
 **文件**：[clipforge/media/writer.py](../clipforge/media/writer.py)。
 
 **顺序**：
-1. 先写 `VideoWriter`（[writer.py:17](../clipforge/media/writer.py:17)）：把一帧帧 numpy 数组编码成 H.264；
-2. 再写通用的 `transform_video()`（[writer.py:61](../clipforge/media/writer.py:61)）：读入 → 逐帧处理 → 写出；
+1. 先写 `VideoWriter`（[writer.py](../clipforge/media/writer.py)）：把一帧帧 numpy 数组编码成 H.264；
+2. 再写通用的 `transform_video()`（[writer.py](../clipforge/media/writer.py)）：读入 → 逐帧处理 → 写出；
 3. 最后，`cut()` 就是不做任何处理的 `transform_video`。陷阱素材（加字幕、加水印）也复用它，只是传入不同的处理函数。
 
 **为什么切片要重新编码，而不用更快的"流复制"**：流复制只能在关键帧处下刀，你要 1.0–5.0 秒，可能得到 0.6–5.2 秒，交付时长就不准了。
@@ -183,7 +183,7 @@ print(file_hash("learn/a.mp4"), shot_id("abc", 0.0, 6.0), shot_id("abc", 0.0, 6.
 
 **文件**：[clipforge/core/operator.py](../clipforge/core/operator.py)。
 
-先想清楚"一个算子要回答哪些问题"，再写基类 `Op`（[operator.py:49](../clipforge/core/operator.py:49)）：
+先想清楚"一个算子要回答哪些问题"，再写基类 `Op`（[operator.py](../clipforge/core/operator.py)）：
 
 | 字段 / 方法 | 回答的问题 |
 |---|---|
@@ -194,7 +194,7 @@ print(file_hash("learn/a.mp4"), shot_id("abc", 0.0, 6.0), shot_id("abc", 0.0, 6.
 | `process(shot)` | 输入一个镜头，输出一个字典 |
 | `key` | 版本号 + 参数哈希，用来判断结果是否过期 |
 
-`ShotView`（[operator.py:37](../clipforge/core/operator.py:37)）是算子看到的镜头：元数据加这个镜头时间范围内的帧。
+`ShotView`（[operator.py](../clipforge/core/operator.py)）是算子看到的镜头：元数据加这个镜头时间范围内的帧。
 
 `@register` 把算子登记到 `REGISTRY`。以后新增算子只需要写一个类、加一行装饰器，runner 和存储都不用改。
 
@@ -204,7 +204,7 @@ print(file_hash("learn/a.mp4"), shot_id("abc", 0.0, 6.0), shot_id("abc", 0.0, 6.
 
 **文件**：[clipforge/ops/quality.py](../clipforge/ops/quality.py)。最简单的算子，先拿它把接口跑通。
 
-对每个采样点（2fps）记录：亮度、是否黑屏（[quality.py:39](../clipforge/ops/quality.py:39)）、清晰度（拉普拉斯方差）、是否冻帧。
+对每个采样点（2fps）记录：亮度、是否黑屏（[quality.py](../clipforge/ops/quality.py)）、清晰度（拉普拉斯方差）、是否冻帧。
 
 **关键点**：输出的是**逐点序列**，而不是一个总分。选片时要在镜头内部找"不含黑屏的连续区间"，需求的时长变了，也只需要在这些序列上重新搜索。
 
@@ -230,11 +230,11 @@ print(q.key, len(out["t"]), out["black_ratio"], round(out["sharp_median"], 1))
 > 最初是"每个算子一张表"，所有版本追加进同一张表。第 17 步给 overlay 升 v2 时多了一列，Lance 拒绝把结构不同的数据追加进去。输出的列由算子版本决定，所以按版本分表：同一版本改参数不改结构，仍共用一张表；旧版本的表原样保留。测试 `test_version_bump_with_new_columns` 专门防这个问题。
 
 **顺序**：
-1. 通用的 `read` / `append`（[store.py:61-71](../clipforge/engine/store.py:61)）；
+1. 通用的 `read` / `append`（[store.py](../clipforge/engine/store.py)）；
 2. 业务方法 `features()`（取某个算子的全部结果）、`done_units()`（哪些单元已经算过），这两个是增量计算的基础；
 3. `error_counts()`：失败过几次，超过次数就不再重试。
 
-**为什么每个算子一张表**：新增算子就是新增一张表，旧数据一个字节都不用动；查询时再用 DuckDB 按 unit_id 拼起来。所有写入都由主进程完成，worker 只计算，避免多进程同时写同一张表产生冲突。
+**为什么每个算子一张表**：新增算子就是新增一张表，旧数据一个字节都不用动；查询时再按 unit_id 拼起来。所有写入都由主进程完成，worker 只计算，避免多进程同时写同一张表产生冲突。
 
 ```python
 from clipforge.engine.store import Store
@@ -250,7 +250,7 @@ print(st.done_units("quality", q.key), st.version(st.feat_table("quality", q.key
 
 **文件**：[clipforge/engine/ingest.py](../clipforge/engine/ingest.py)。
 
-扫描目录 → 算内容哈希 → 已经入库的跳过（[ingest.py:43](../clipforge/engine/ingest.py:43)）→ probe → 写 `videos` 表和 `feat_probe` 表。坏文件写进 `errors` 表，不会中断整批。同名 `.json` 作为来源信息（下载脚本会生成）。
+扫描目录 → 算内容哈希 → 已经入库的跳过（[ingest.py](../clipforge/engine/ingest.py)）→ probe → 写 `videos` 表和 `feat_probe` 表。坏文件写进 `errors` 表，不会中断整批。同名 `.json` 作为来源信息（下载脚本会生成）。
 
 ---
 
@@ -286,7 +286,7 @@ print([(r["idx"], r["start"], r["end"]) for r in rows])
 
 | 文件 | 核心思路 | 关键代码 |
 |---|---|---|
-| [ops/overlay.py](../clipforge/ops/overlay.py) | 水印的边缘位置固定，画面内容在动。统计每个像素在多少比例的帧里是边缘，四个角的密度减去中央的密度（防止固定机位误报） | [overlay.py:54](../clipforge/ops/overlay.py:54) |
+| `ops/overlay.py`（后来退役，见第 32 步） | 水印的边缘位置固定，画面内容在动。统计每个像素在多少比例的帧里是边缘，四个角的密度减去中央的密度（防止固定机位误报） | overlay.py:54（已退役） |
 | [ops/ocr.py](../clipforge/ops/ocr.py) | RapidOCR 只做文字检测，记录底部文字的面积和字高；判不判字幕交给选片阶段 | `process()` |
 | [ops/phash.py](../clipforge/ops/phash.py) | 取镜头 25%/50%/75% 三帧的感知哈希；两段视频哈希的汉明距离小就是近重复 | `phash()` |
 | [ops/slowmo.py](../clipforge/ops/slowmo.py) | v0 只看标题关键词，不需要解码（`frames = ()`）；v1 再加周期频率法 | 正则 |
@@ -300,19 +300,19 @@ print([(r["idx"], r["start"], r["end"]) for r in rows])
 
 **文件**：[clipforge/engine/runner_local.py](../clipforge/engine/runner_local.py)。分三个函数，按这个顺序写：
 
-**12a. `plan()`：算一下缺什么**（[runner_local.py:123](../clipforge/engine/runner_local.py:123)）
-- 镜头还没切 → 整个视频都要处理（[:151](../clipforge/engine/runner_local.py:151)）；
-- 镜头切过了 → 每个算子查一遍：哪些镜头还没有当前版本的结果（[:158](../clipforge/engine/runner_local.py:158)）；
-- 什么都不缺 → 跳过，**连解码都不做**（[:162](../clipforge/engine/runner_local.py:162)）。
+**12a. `plan()`：算一下缺什么**（[runner_local.py](../clipforge/engine/runner_local.py)）
+- 镜头还没切 → 整个视频都要处理（[runner_local.py](../clipforge/engine/runner_local.py)）；
+- 镜头切过了 → 每个算子查一遍：哪些镜头还没有当前版本的结果（[runner_local.py](../clipforge/engine/runner_local.py)）；
+- 什么都不缺 → 跳过，**连解码都不做**（[runner_local.py](../clipforge/engine/runner_local.py)）。
 
-**12b. `process_video()`：处理一个视频**（[:64](../clipforge/engine/runner_local.py:64)）
-- 汇总这次要跑的算子需要哪些帧规格（[:74](../clipforge/engine/runner_local.py:74)）→ 解码一次；
+**12b. `process_video()`：处理一个视频**（[runner_local.py](../clipforge/engine/runner_local.py)）
+- 汇总这次要跑的算子需要哪些帧规格（[runner_local.py](../clipforge/engine/runner_local.py)）→ 解码一次；
 - 需要时先切镜头；
-- 每个算子在每个缺结果的镜头上跑一次（[:107](../clipforge/engine/runner_local.py:107) 切出镜头的帧）；单个镜头报错只记一条错误，不影响其他镜头。
+- 每个算子在每个缺结果的镜头上跑一次（[runner_local.py](../clipforge/engine/runner_local.py) 切出镜头的帧）；单个镜头报错只记一条错误，不影响其他镜头。
 
-**12c. `run()`：调度和写入**（[:169](../clipforge/engine/runner_local.py:169)）
+**12c. `run()`：调度和写入**（[runner_local.py](../clipforge/engine/runner_local.py)）
 - 单进程顺序执行，或用进程池并行；
-- 每处理完 8 个视频写一次库（`flush()`，[:187](../clipforge/engine/runner_local.py:187)）。这就是断点续跑的粒度：中途崩溃，最多损失 8 个视频的计算。
+- 每处理完 8 个视频写一次库（`flush()`，[runner_local.py](../clipforge/engine/runner_local.py)）。这就是断点续跑的粒度：中途崩溃，最多损失 8 个视频的计算。
 
 **验证**（命令行）：
 
@@ -340,14 +340,14 @@ print([(r["idx"], r["start"], r["end"]) for r in rows])
 
 | 阶段 | 代码位置 | 原因码 |
 |---|---|---|
-| A 镜头级质检 | [select.py:157](../clipforge/curate/select.py:157) | NOT_COMPUTED、LOW_RES、SLOW_MOTION、HAS_WATERMARK、HAS_SUBTITLE |
-| B 窗口搜索 | [select.py:184](../clipforge/curate/select.py:184) | BLACK_FRAMES、TOO_SHORT |
+| A 镜头级质检 | [select.py](../clipforge/curate/select.py) | NOT_COMPUTED、LOW_RES、SLOW_MOTION、HAS_WATERMARK、HAS_SUBTITLE |
+| B 窗口搜索 | [select.py](../clipforge/curate/select.py) | BLACK_FRAMES、TOO_SHORT |
 | C 动作匹配 | 同上 | ACTION_MISMATCH |
-| D 去重 | [select.py:240](../clipforge/curate/select.py:240) | DUPLICATE_OF |
-| E 团队规则 | [select.py:273](../clipforge/curate/select.py:273) | TEAM_RULE |
-| F 名额与多样性 | [select.py:286](../clipforge/curate/select.py:286) | SOURCE_CAP、QUOTA_FILLED（合格的候补） |
+| D 去重 | [select.py](../clipforge/curate/select.py) | DUPLICATE_OF |
+| E 团队规则 | [select.py](../clipforge/curate/select.py) | TEAM_RULE |
+| F 名额与多样性 | [select.py](../clipforge/curate/select.py) | SOURCE_CAP、QUOTA_FILLED（合格的候补） |
 
-**最值得理解的函数**是 `best_window()`（[select.py:112](../clipforge/curate/select.py:112)）：在一个镜头里，找"不含坏帧、长度满足需求、平均分最高"的一段。用一个小例子来看：
+**最值得理解的函数**是 `best_window()`（[select.py](../clipforge/curate/select.py)）：在一个镜头里，找"不含坏帧、长度满足需求、平均分最高"的一段。用一个小例子来看：
 
 ```python
 import numpy as np
@@ -671,7 +671,7 @@ slow-motion-pouring-milk-855282.mp4,slow motion pouring milk,
 
 **验证**：[scripts/mcp_smoke.py](../scripts/mcp_smoke.py) 像 Claude Code 一样以子进程启动服务端：拿到 instructions、列出 8 个工具（只读/写入标注正确）、`validate_request` 主动问"打蛋/翻炒算不算搅拌"、`export_pack` 不带确认码时只返回计划（目录确实没有生成）。测试 `test_mcp_server_stdio` 在合成素材上做同样的检查。
 
-**注册**：项目根目录的 [.mcp.json](../.mcp.json)。在这个目录新开 Claude Code 会话、同意启用 `clipforge` 后，就能直接用中文提需求。
+**注册**：项目根目录的 [.mcp.json.example](../.mcp.json.example)（复制成 `.mcp.json`，把路径改成自己的）。在这个目录新开 Claude Code 会话、同意启用 `clipforge` 后，就能直接用中文提需求。
 
 ---
 
@@ -825,7 +825,7 @@ messages = [system(工作流程), user(一句话)]
 - [ocr.py](../clipforge/ops/ocr.py) v3：检测 + 识别，存每个框的文字和置信度。
 - [wmvit.py](../clipforge/ops/wmvit.py)：ViT 水印分类模型，补 OCR 抓不到的图形 logo。模型由 [fetch_watermark_model.py](../scripts/fetch_watermark_model.py) 固定版本、核对 sha256、转成 safetensors。
 - [select.py](../clipforge/curate/select.py) 的 `text_evidence` / `overlay_code`：一半以上的采样点认出像样文字 → 按位置分成 `HAS_SUBTITLE` / `HAS_WATERMARK`；**没有文字时才看模型**，因为模型分不清字幕和水印。
-- `overlay.py`（角落静态边缘）退役删除，文中前面指向它的链接失效，代码见 git 提交 `1cafcdb`。8 个旧阈值换成 4 个。需求里写了已不存在的阈值会给出提示，不再悄悄不生效。
+- `overlay.py`（角落静态边缘）退役删除，代码见 git 提交 `cf3a754`。8 个旧阈值换成 4 个。需求里写了已不存在的阈值会给出提示，不再悄悄不生效。
 
 **再考一次**：方案是看着 A 组 48 段挑的，所以又造了 B 组 30 段全新样式（[check_overlay.py](../scripts/check_overlay.py)，结果在 `data/eval/overlay_compare/`），看完不调规则。
 

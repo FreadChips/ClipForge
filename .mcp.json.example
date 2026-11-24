@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "clipforge": {
+      "command": "/path/to/ClipForge/.conda/python.exe",
+      "args": ["-m", "clipforge.agent.mcp_server"],
+      "env": {
+        "CLIPFORGE_ROOT": "/path/to/ClipForge",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

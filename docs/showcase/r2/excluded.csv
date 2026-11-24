@@ -1,0 +1,20 @@
+﻿shot_id,source,shot_span,window,stage,reasons,evidence
+s_319c7d99343c,child pouring milk into a glass,0.00-16.80,,A,HAS_SUBTITLE,文字「Today we are making a si」，100% 的采样点有，0% 在四角
+s_9e486861e6b5,chopping onion finely,0.00-10.01,,A,HAS_WATERMARK,文字「STOCKCLIP」，100% 的采样点有，100% 在四角
+s_ea46811d06f7,dicing cucumber with a chef knife,0.00-14.93,,A,HAS_SUBTITLE,文字「Today we are making a si」，100% 的采样点有，0% 在四角
+s_41cabb9299f3,slicing a red onion,0.00-14.00,,A,HAS_SUBTITLE,文字「Todayweareemakinggasimpl」，100% 的采样点有，0% 在四角
+s_b0c7ec7830ac,slicing bread vertical video,0.00-19.52,,A,WRONG_ORIENTATION,1080x2048，需要 landscape
+s_5fb45dcbd431,stirring soup in a pot,0.00-11.96,,A,HAS_WATERMARK,文字「STOCKCLIP」，100% 的采样点有，100% 在四角
+s_a31d10ea3a7e,pouring batter from a bowl,8.00-11.96,,B,BLACK_FRAMES,"shot=3.96s < 6s, black_ratio=1.00"
+s_b4bbb8e20826,pouring sauce over dumplings,0.00-5.04,,B,TOO_SHORT,"shot=5.04s < 6s, black_ratio=0.09"
+s_591f61ebc80c,slicing an onion on a wooden board,7.24-13.44,,B,BLACK_FRAMES,"longest_clean=0.0s, shot=6.2s, black_ratio=1.00"
+s_0694de696deb,stir frying noodles in a wok then plating,24.16-28.48,,B,TOO_SHORT,"shot=4.32s < 6s, black_ratio=0.00"
+s_3ed15a42dcf7,child pouring flour into a bowl,0.00-19.02,0.00-10.00,C,ACTION_MISMATCH,"top=neg:pour_powder:0.62, stir=0.15"
+s_a016c385d887,couple cooking together in a kitchen,0.00-13.61,0.00-10.00,C,ACTION_MISMATCH,"top=neg:idle:0.66, place=0.11"
+s_0f0bcac4214f,peeling a potato with a knife,0.00-21.12,0.00-10.00,C,ACTION_MISMATCH,"top=chop:peel:0.87, chop=0.10"
+s_e9abb86a6f45,slicing a baguette with a bread knife,0.00-10.01,0.00-10.00,D,DUPLICATE_OF:s_37c3ac31de61,hamming=10
+s_9d7ab7708c90,slicing an onion on a wooden board,13.44-20.64,13.44-20.64,D,DUPLICATE_OF:s_f4cc02da9ce4,hamming=12
+s_6def4c64711a,stirring coffee with a spoon,0.00-20.22,2.50-12.50,D,DUPLICATE_OF:s_e1b9a7f6d017,hamming=6
+s_714c5d4e4cd7,pouring batter from a bowl,11.96-19.92,11.96-19.92,F,SOURCE_CAP,同一原视频已有 1 段
+s_f415b3fc003a,stir frying noodles in a wok then plating,0.00-9.24,0.00-9.24,F,SOURCE_CAP,同一原视频已有 1 段
+s_09c699da36ae,stir frying noodles in a wok then plating,9.24-17.28,9.24-17.28,F,SOURCE_CAP,同一原视频已有 1 段

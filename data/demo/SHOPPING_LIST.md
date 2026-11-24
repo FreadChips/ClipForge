@@ -16,7 +16,7 @@ Pexels 的 API 暂停发放新 key，但**网站下载不需要 API，也不需�
 |---|---|---|---|
 | 切菜 | 6 | chopping vegetables, cutting onion, slicing bread, dicing | 第一轮主力 |
 | 剁肉 | 1 | mincing meat cleaver | 边界：澄清后算切菜 |
-| 削皮 | 1 | peeling potato | 边界：澄清后不算切菜；第二轮"第 7 段是削皮"的来源 |
+| 削皮 | 1 | peeling potato | 边界：澄清后不算切菜 |
 | 搅拌 | 4 | stirring soup, stirring pot, stirring coffee | 第一轮主力 |
 | 打蛋 / 翻炒 | 2 | whisking eggs, stir fry wok | 边界：澄清后算搅拌 |
 | 倒入液体 | 4 | pouring milk, pouring coffee, pouring oil, pouring sauce | 第二轮补充类别 |
