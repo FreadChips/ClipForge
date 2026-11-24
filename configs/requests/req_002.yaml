@@ -1,9 +1,9 @@
-# 第二轮需求：算法同学看了 req_001_v1 之后的反馈（Agent 澄清后生成；现在先手写）
+# 第二轮需求：看了第一轮数据包 packs/r1 的拼图之后的反馈
 request_id: req_002
-parent_pack: packs/req_001_v1
+parent_pack: packs/r1
 text: >
-  第 1 段底部有一行小字幕，要去掉；第 10、11 段是同一个锅，等于重复了；
-  时长改成 6–10 秒；另外再加 6 段倒液体的。
+  第 4 段是竖屏，统一成横屏；第 9、10 段是同一个锅的两个机位，同一个原视频只留一段；
+  时长改成 6–10 秒；另外加 6 段倒液体、3 段放置。
 clarifications:
   # 第一轮
   - q: 打蛋、翻炒算不算搅拌？
@@ -15,15 +15,13 @@ clarifications:
   - q: 同一个原视频最多出几段？
     a: 2 段（第二轮改为 1 段）
   # 第二轮新增
-  - q: 小字号字幕也算字幕吗？
-    a: 算，只要能看出是字幕就排除
+  - q: 要不要统一画面方向？
+    a: 统一横屏
   - q: 同一个原视频的不同机位算重复吗？
     a: 算，同一个原视频最多出 1 段
   - q: 酱汁、蜂蜜、面糊算不算倒液体？
     a: 都算
-  - q: 第 5 段是竖屏，要不要统一方向？
-    a: 统一横屏
-quota: {chop: 10, stir: 10, pour_liquid: 6}
+quota: {chop: 10, stir: 10, pour_liquid: 6, place: 3}
 taxonomy_overrides:
   stir: {include: [whisk, stir_fry]}
   chop: {include: [mince_meat], exclude: [peel]}
@@ -33,7 +31,5 @@ constraints:
   min_short_side: 720
   orientation: landscape
 exclude: [BLACK_FRAMES, DUPLICATE, SLOW_MOTION, HAS_SUBTITLE, HAS_WATERMARK]
-threshold_overrides:
-  subtitle_min_text_h: 16    # 只对这次需求生效；小字号陷阱实测 19–24px
 diversity: {max_per_source_video: 1}
 review: required

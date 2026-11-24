@@ -49,7 +49,7 @@ ERRORS_SCHEMA = pa.schema([
 REVIEWS_SCHEMA = pa.schema([
     pa.field("shot_id", pa.string()),
     pa.field("window_id", pa.string()),
-    pa.field("verdict", pa.string()),   # approve / reject
+    pa.field("verdict", pa.string()),   # approve / reject / withdraw（撤销）
     pa.field("reason", pa.string()),
     pa.field("reviewer", pa.string()),
     pa.field("pack", pa.string()),      # 在哪个数据包上复核的
@@ -144,19 +144,22 @@ class Store:
         return self.append("reviews", rows, REVIEWS_SCHEMA)
 
     def reviews(self) -> tuple[dict[str, dict], dict[str, dict]]:
-        """返回 (被驳回的镜头 {shot_id: 记录}, 已通过的窗口 {window_id: 记录})。同一对象复核多次时以最后一次为准。"""
+        """返回 (被驳回的镜头 {shot_id: 记录}, 已通过的窗口 {window_id: 记录})。按时间顺序处理，后发生的覆盖先发生的。
+
+        withdraw = 撤销：复核员看错了，把这个镜头之前的驳回和通过都作废，回到"待复核"。历史记录不删。
+        """
         t = self.read("reviews")
-        latest: dict[tuple[str, str], dict] = {}
+        rejected: dict[str, dict] = {}
+        approved: dict[str, dict] = {}
         for r in sorted(t.to_pylist() if t is not None else [], key=lambda r: r["ts"]):
-            latest[(r["shot_id"], r["window_id"])] = r
-        rejected, approved = {}, {}
-        for r in sorted(latest.values(), key=lambda r: r["ts"]):  # 按时间顺序处理，后发生的覆盖先发生的
+            if r["verdict"] in ("reject", "withdraw"):
+                approved = {w: a for w, a in approved.items() if a["shot_id"] != r["shot_id"]}
             if r["verdict"] == "reject":
                 rejected[r["shot_id"]] = r
-                approved = {w: a for w, a in approved.items() if a["shot_id"] != r["shot_id"]}
-            elif r["verdict"] == "approve":
+            else:
+                rejected.pop(r["shot_id"], None)  # 通过或撤销，都解除驳回
+            if r["verdict"] == "approve":
                 approved[r["window_id"]] = r
-                rejected.pop(r["shot_id"], None)  # 后来又通过了，撤销驳回
         return rejected, approved
 
     # ---- 错误（dead-letter） ----

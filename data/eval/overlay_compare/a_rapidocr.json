@@ -1,0 +1,297 @@
+{
+ "seconds": 107.21707391738892,
+ "rows": {
+  "clean__10320573.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__10432005.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__11308027.mp4": {
+   "rec": 0.0,
+   "det": 0.75,
+   "txt": []
+  },
+  "clean__12691834.mp4": {
+   "rec": 0.0,
+   "det": 0.0,
+   "txt": []
+  },
+  "clean__13307747.mp4": {
+   "rec": 0.0,
+   "det": 0.125,
+   "txt": []
+  },
+  "clean__13689780.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__14584573.mp4": {
+   "rec": 0.0,
+   "det": 0.5,
+   "txt": []
+  },
+  "clean__15044058.mp4": {
+   "rec": 0.0,
+   "det": 0.25,
+   "txt": []
+  },
+  "clean__16861157.mp4": {
+   "rec": 0.0,
+   "det": 0.75,
+   "txt": []
+  },
+  "clean__3209012.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__3325983.mp4": {
+   "rec": 0.0,
+   "det": 0.0,
+   "txt": []
+  },
+  "clean__3797834.mp4": {
+   "rec": 0.0,
+   "det": 0.625,
+   "txt": []
+  },
+  "clean__4207458.mp4": {
+   "rec": 0.0,
+   "det": 0.375,
+   "txt": []
+  },
+  "clean__4267031.mp4": {
+   "rec": 0.0,
+   "det": 0.0,
+   "txt": []
+  },
+  "clean__4820932.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__4912633.mp4": {
+   "rec": 0.0,
+   "det": 0.625,
+   "txt": []
+  },
+  "clean__4912636.mp4": {
+   "rec": 0.0,
+   "det": 0.25,
+   "txt": []
+  },
+  "clean__5101693.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__5789851.mp4": {
+   "rec": 0.0,
+   "det": 0.8333333333333334,
+   "txt": []
+  },
+  "clean__6269878.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__6890262.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__7424485.mp4": {
+   "rec": 0.0,
+   "det": 0.0,
+   "txt": []
+  },
+  "clean__7752901.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "clean__7964845.mp4": {
+   "rec": 0.0,
+   "det": 0.75,
+   "txt": []
+  },
+  "wm_small_url__13689780.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "www.foodstock.net"
+   ]
+  },
+  "wm_small_url__7424485.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "ock.net"
+   ]
+  },
+  "wm_graphic_logo__10320573.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "wm_graphic_logo__10432005.mp4": {
+   "rec": 0.0,
+   "det": 1.0,
+   "txt": []
+  },
+  "wm_tiled__7424485.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "AMP",
+    "AMPLE",
+    "APLE",
+    "IPLE"
+   ]
+  },
+  "wm_tiled__7752901.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "SAMP",
+    "SAMPL",
+    "SAMPLE"
+   ]
+  },
+  "wm_handle__13307747.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "@kitchen_day",
+    "lay"
+   ]
+  },
+  "wm_handle__6269878.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "@kitchen_day"
+   ]
+  },
+  "wm_chinese__4820932.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "美食日记"
+   ]
+  },
+  "wm_chinese__4912633.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "美食日记"
+   ]
+  },
+  "wm_moving__13689780.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "@daily kitchen",
+    "@daily_kitchen"
+   ]
+  },
+  "wm_moving__4820932.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "@daily _kitchen",
+    "@daily_kitchen"
+   ]
+  },
+  "sub_chinese__4267031.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "接下来把洋葱切成小丁"
+   ]
+  },
+  "sub_chinese__5789851.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "接下来把洋葱切成小丁"
+   ]
+  },
+  "sub_yellow__15044058.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Now we cut it into thin slices"
+   ]
+  },
+  "sub_yellow__11308027.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Now we cut it into thin slices"
+   ]
+  },
+  "sub_black_bar__7964845.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Then add a little salt and mix well"
+   ]
+  },
+  "sub_black_bar__10320573.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Then add a little salt and mix well"
+   ]
+  },
+  "sub_top__5789851.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "今天做一道家常菜"
+   ]
+  },
+  "sub_top__5101693.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "今天做一道家常菜"
+   ]
+  },
+  "sub_left__10432005.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Add two eggs and stir"
+   ]
+  },
+  "sub_left__13307747.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "Add two eggs and stir"
+   ]
+  },
+  "sub_short__6890262.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "好吃"
+   ]
+  },
+  "sub_short__4820932.mp4": {
+   "rec": 1.0,
+   "det": 1.0,
+   "txt": [
+    "好吃"
+   ]
+  }
+ }
+}

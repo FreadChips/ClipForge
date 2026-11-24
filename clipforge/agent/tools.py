@@ -361,10 +361,10 @@ def submit_review(self: ClipForgeTools, pack_name: str, decisions: list[dict], r
         idx, verdict, reason = int(d.get("idx", -1)), str(d.get("verdict", "")).lower(), str(d.get("reason", ""))
         if idx not in rows:
             errors.append(f"第 {idx} 段不存在（这个包有 {len(rows)} 段）")
-        elif verdict not in ("approve", "reject"):
-            errors.append(f"第 {idx} 段：verdict 只能是 approve 或 reject")
-        elif verdict == "reject" and not reason.strip():
-            errors.append(f"第 {idx} 段：驳回必须写原因")
+        elif verdict not in ("approve", "reject", "withdraw"):
+            errors.append(f"第 {idx} 段：verdict 只能是 approve、reject 或 withdraw（撤销）")
+        elif verdict != "approve" and not reason.strip():
+            errors.append(f"第 {idx} 段：驳回或撤销必须写原因")
         else:
             records.append({"shot_id": rows[idx]["shot_id"], "window_id": rows[idx]["window_id"], "verdict": verdict,
                             "reason": reason.strip(), "reviewer": reviewer or "agent", "pack": f"packs/{pack_name}"})

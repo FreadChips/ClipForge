@@ -9,10 +9,10 @@
 | 模块 | 状态 |
 |---|---|
 | S0 入库（内容哈希、元数据、坏文件进 dead-letter） | ✅ |
-| S1 镜头切分（自适应帧差，复用同一次解码） | ✅ |
+| S1 镜头切分（PySceneDetect，复用同一次解码） | ✅ |
 | S2 解码一次，同时产出 det / sem / ocr 三种帧规格 | ✅ |
 | S3 质检：逐采样点亮度、黑屏、清晰度、冻帧 | ✅ |
-| S4 水印（持续边缘）、字幕（RapidOCR 文字检测） | ✅ |
+| S4 叠加文字（RapidOCR 检测 + 识别）、水印（ViT 分类模型） | ✅ 已知局限：商品标签等场景文字会被误判 |
 | S5 慢动作 v0（标题关键词） | ✅；v1 周期频率法在第 2 周 |
 | S6 SigLIP 图像嵌入 + 零样本动作打分 | 代码已写，**未实测**（需要装 `[models]` 并下载模型） |
 | S7 去重（pHash） | ✅ |
@@ -44,6 +44,8 @@ conda create -p ./.conda python=3.11 -y
 
 `embed` 已在 `configs/pipeline.yaml` 里启用；不想装模型时，把它设成 `enabled: false`。
 
+水印模型先运行 `./.conda/python.exe scripts/fetch_watermark_model.py`（约 343MB，核对校验值后转成 safetensors）；不想装就把 `wmvit` 设成 `enabled: false`。
+
 权重用 safetensors 格式下载（`.bin` 是 pickle，加载时能执行代码），缓存在 `~/.cache/huggingface`。如果下载报 `CAS Client Error` / `xorbs`，是 Hugging Face 的 Xet 下载通道连不上，关掉它改走普通 HTTP：
 
 ```bash
@@ -72,13 +74,14 @@ HF_HUB_DISABLE_XET=1 ./.conda/python.exe -m clipforge run -j 6
 ./.conda/python.exe -m clipforge pack configs/requests/req_001.yaml --dry-run
 ./.conda/python.exe -m clipforge pack configs/requests/req_001.yaml --out packs/req_001_v1
 
-# 5. 返工：改需求后先预演看影响（需求里写了 parent_pack 会自动和上一版对比），再出新版本
-./.conda/python.exe -m clipforge pack configs/requests/req_002.yaml --dry-run
-./.conda/python.exe -m clipforge pack configs/requests/req_002.yaml --out packs/req_002_v2
+# 5. 三轮：r1 → r2（反馈改需求）→ r3（团队规则）。前两轮在规则加入之前，所以带 --no-team-rules
+./.conda/python.exe -m clipforge pack configs/requests/req_001.yaml --out packs/r1 --no-team-rules
+./.conda/python.exe -m clipforge pack configs/requests/req_002.yaml --dry-run --no-team-rules
+./.conda/python.exe -m clipforge pack configs/requests/req_002.yaml --out packs/r2 --no-team-rules
+./.conda/python.exe -m clipforge pack configs/requests/req_003.yaml --out packs/r3
 
-# 6. 复核：在数据包的 review.csv 里填 approve / reject（驳回写 reason），导入后重新出包
-./.conda/python.exe -m clipforge review packs/req_003_v3
-./.conda/python.exe -m clipforge pack configs/requests/req_003.yaml --out packs/req_003_v4 --parent packs/req_003_v3
+# 6. 复核：在数据包的 review.csv 里填 approve / reject / withdraw（撤销），后两个要写 reason，导入后重新出包
+./.conda/python.exe -m clipforge review packs/r3
 ```
 
 `req_001.yaml` 要求按动作类别（切菜、搅拌）配额，需要先启用 `embed`。没装模型时，可以先用 `configs/requests/demo_any.yaml`（`quota: {any: 4}`）跑通流程。
@@ -112,7 +115,7 @@ HF_HUB_DISABLE_XET=1 ./.conda/python.exe -m clipforge run -j 6
 ```
 
   报告写到 `data/eval/report_<policy>.md`。另有 12 条留出用例 `data/eval/agent_cases_holdout.yaml`（跑之前固定、跑完不改），加 `--cases data/eval/agent_cases_holdout.yaml` 运行，报告写到 `report_holdout_<policy>.md`。
-  deepseek-flash 的结果：调优集 3/10 → 10/10（改了评分器、工作流程和底线质检），留出集 12/12；见导读第 29、30 步。
+  deepseek-flash 的结果：调优集 10/10（偏乐观，用例参与过调整），留出集 11 条通过、1 条无效；见导读第 30 步的更正。
 
 需要 `pip install -e ".[agent]"`（mcp ≥ 2.0、openai）。
 

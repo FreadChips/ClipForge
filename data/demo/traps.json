@@ -16,7 +16,7 @@
   {
     "file": "3797834-hd_1920_1080_25fps__trap_subtitle_small.mp4",
     "type": "subtitle_small",
-    "expected": "HAS_SUBTITLE(小字号，默认阈值会漏检)",
+    "expected": "HAS_SUBTITLE",
     "derived_from": "3797834-hd_1920_1080_25fps.mp4",
     "original_kept_in_pool": false
   },

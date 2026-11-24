@@ -90,7 +90,7 @@ def cmd_pack(args, cfg):
         for e in errs:
             print(f"[错误] {e}")
         return 1
-    sel = select(_store(args, cfg), req, cfg, tax, load_team_rules())
+    sel = select(_store(args, cfg), req, cfg, tax, [] if args.no_team_rules else load_team_rules())
     print("漏斗：" + " → ".join(f"{s.split(' ')[-1]} {n}" for s, n in sel.funnel))
     reasons = Counter(c.codes[0].split(":")[0] for c in sel.excluded)
     print("排除：" + (", ".join(f"{k}={v}" for k, v in reasons.most_common()) or "无"))
@@ -131,10 +131,10 @@ def cmd_review(args, cfg):
         if not verdict:
             pending.append(r["idx"])
             continue
-        if verdict not in ("approve", "reject"):
-            errors.append(f"第 {r['idx']} 段：verdict 只能填 approve 或 reject，现在是 {verdict!r}")
-        elif verdict == "reject" and not (r.get("reason") or "").strip():
-            errors.append(f"第 {r['idx']} 段：驳回必须写 reason（给算法同学和下一轮筛选看）")
+        if verdict not in ("approve", "reject", "withdraw"):
+            errors.append(f"第 {r['idx']} 段：verdict 只能填 approve、reject 或 withdraw（撤销），现在是 {verdict!r}")
+        elif verdict != "approve" and not (r.get("reason") or "").strip():
+            errors.append(f"第 {r['idx']} 段：驳回或撤销必须写 reason（给算法同学和下一轮筛选看）")
         records.append({"shot_id": r["shot_id"], "window_id": r["window_id"], "verdict": verdict,
                         "reason": (r.get("reason") or "").strip(), "reviewer": (r.get("reviewer") or "").strip(),
                         "pack": str(Path(args.pack))})
@@ -144,7 +144,8 @@ def cmd_review(args, cfg):
     _store(args, cfg).add_reviews(records)
     rej = [(r, rec) for r, rec in zip([r for r in rows if (r.get("verdict") or "").strip()], records)
            if rec["verdict"] == "reject"]
-    print(f"已导入 {len(records)} 条：通过 {len(records) - len(rej)}，驳回 {len(rej)}，未复核 {len(pending)}")
+    count = {v: sum(x["verdict"] == v for x in records) for v in ("approve", "reject", "withdraw")}
+    print(f"已导入 {len(records)} 条：通过 {count['approve']}，驳回 {count['reject']}，撤销 {count['withdraw']}，未复核 {len(pending)}")
     for r, rec in rej:
         print(f"  驳回 第 {r['idx']} 段 {r['source']}：{rec['reason']}")
     if pending:
@@ -219,6 +220,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--out", required=False, default=None)
     p.add_argument("--parent", default=None, help="上一版数据包目录，用于生成差异")
     p.add_argument("--short-side", type=int, default=None, help="交付时缩放到的短边")
+    p.add_argument("--no-team-rules", action="store_true", help="不套用团队规则（复现规则加入之前的版本）")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_pack)

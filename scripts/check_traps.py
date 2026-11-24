@@ -1,7 +1,7 @@
 """陷阱对账：拿 traps.json 里的真值，核对筛选结果有没有抓到每个陷阱。
 
 对每个陷阱素材，列出它所有镜头的结局（第一个原因码，或"入选/通过"），并判断是否命中预期。
-小字号字幕是故意设计成默认阈值漏检的（第二轮剧情），所以它"漏检"才算符合预期。
+DESIGNED_TO_MISS 里的类型是故意设计成漏检的，漏检才算符合预期（小字幕以前在里面，换成识别方案后已移出）。
 
   python scripts/check_traps.py                      # 默认用 configs/requests/demo_any.yaml 的排除项
   python scripts/check_traps.py configs/requests/req_001.yaml
@@ -28,7 +28,7 @@ HIT_CODES = {
     "black_gap": {"BLACK_FRAMES", "TOO_SHORT"},  # 黑屏被切成独立镜头时，两边会因太短被排除
     "near_dup": {"DUPLICATE_OF"},
 }
-DESIGNED_TO_MISS = {"subtitle_small"}
+DESIGNED_TO_MISS: set[str] = set()
 
 
 def outcome(c, selected_ids: set[str]) -> str:

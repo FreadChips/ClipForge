@@ -1,7 +1,7 @@
 """在演示素材上制造陷阱，并写出真值文件 traps.json。
 
 - 字幕 / 水印 / 黑屏：生成带问题的版本，并把原片移到 originals/（否则原片会和陷阱版互为近重复，
-  陷阱版被去重掉，第二轮"小字号字幕漏检"的剧情就演不出来）
+  陷阱版被去重掉，就测不到字幕、水印、黑屏了）
 - 近重复：保留原片，另存一份二次加工的版本
 
 示例：
@@ -29,7 +29,7 @@ PLAN = [
     # (视频 ID, 陷阱类型, 期望结果, 加工函数, 是否替换原片)
     ("10432005", "subtitle_big", "HAS_SUBTITLE", lambda d: traps.subtitle("auto", 0.05), True),        # 切黄瓜
     ("4820932", "subtitle_big", "HAS_SUBTITLE", lambda d: traps.subtitle("auto", 0.05), True),         # 倒牛奶
-    ("3797834", "subtitle_small", "HAS_SUBTITLE(小字号，默认阈值会漏检)",
+    ("3797834", "subtitle_small", "HAS_SUBTITLE",
      lambda d: traps.subtitle("auto", 0.018), True),                                                   # 切紫洋葱
     ("7752901", "watermark", "HAS_WATERMARK", lambda d: traps.watermark(corner="top_right"), True),    # 切碎洋葱
     ("15044058", "watermark", "HAS_WATERMARK", lambda d: traps.watermark(corner="bottom_left"), True), # 搅汤

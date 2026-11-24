@@ -83,7 +83,7 @@ attributes:
       - a single cook preparing food alone
       - close-up of one person's hands
     # 实测（26 个视频）：两个明显多人的视频 1.00；单人素材最高 0.73（淋酱汁）。
-    # 已知漏检：画面外伸进来的半截手臂（13307747 搅牛奶锅），交给复核兜底
+    # 只有 2 个多人视频，样本太少，阈值 0.8 只在这批素材上看过
 
 # 负类：只用于判别，不会被选中
 negatives:

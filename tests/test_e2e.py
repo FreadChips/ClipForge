@@ -208,6 +208,20 @@ def test_review_flow(env):
         assert c.review == ("approved" if c.window_id in reviewed else "pending")
 
 
+def test_review_withdraw(env):
+    """撤销复核：驳回过的镜头撤销后重新可选，之前的通过也作废，回到待复核。"""
+    st = env["store"]
+    rejected, _ = st.reviews()
+    shot, r = next(iter(rejected.items()))
+    st.add_reviews([{"shot_id": shot, "window_id": r["window_id"], "verdict": "withdraw", "reason": "看错了",
+                     "reviewer": "t", "pack": "p"}])
+    assert shot not in st.reviews()[0]
+    win = next(iter(st.reviews()[1].values()))
+    st.add_reviews([{"shot_id": win["shot_id"], "window_id": win["window_id"], "verdict": "withdraw", "reason": "重看",
+                     "reviewer": "t", "pack": "p"}])
+    assert win["window_id"] not in st.reviews()[1]
+
+
 def test_agent_tools_guardrails(env):
     """Agent 工具层：没澄清会被要求先问；写操作两步确认；参数改了确认码失效；调用写审计日志。"""
     import shutil
@@ -401,3 +415,21 @@ def test_agent_eval_grader_holdout_fields():
     question = {"id": "q", "say": "x", "expect": {"ask": [], "export": False, "quota": {}, "must_call": ["diff_packs"]}}
     assert not grade(Record("q", turns=[{"exported": False}]), question)["success"]
     assert grade(Record("q", turns=[{"exported": False}], calls=[{"name": "diff_packs", "turn": 0}]), question)["success"]
+
+
+def test_shot_detector_adapter():
+    """切镜头适配层：硬切能检出；片尾最后一帧跳变不切出空镜头；参数变了 key 跟着变。"""
+    import numpy as np
+
+    from clipforge.ops.shots import ShotDetector
+
+    rng = np.random.default_rng(0)
+    a, b = (rng.integers(0, 255, (36, 64, 3), dtype=np.uint8) for _ in range(2))
+    fps, n = 25.0, 100
+    times = np.arange(n) / fps
+    det = ShotDetector()
+    cut = det.detect(times, [a] * 50 + [b] * 50, n / fps, fps, "v")
+    assert [(r["start"], r["end"]) for r in cut] == [(0.0, 2.0), (2.0, 4.0)]
+    tail = det.detect(times, [a] * 99 + [b], n / fps, fps, "v")
+    assert [(r["start"], r["end"]) for r in tail] == [(0.0, 4.0)]
+    assert ShotDetector(min_shot_s=1.0).key != det.key

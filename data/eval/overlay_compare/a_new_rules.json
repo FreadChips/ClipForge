@@ -1,0 +1,482 @@
+[
+ {
+  "file": "clean__10320573.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "10320573-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.63
+ },
+ {
+  "file": "clean__10432005.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.66
+ },
+ {
+  "file": "clean__11308027.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "11308027-hd_1920_1080_24fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.63
+ },
+ {
+  "file": "clean__12691834.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "12691834-hd_1920_1080_60fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.63
+ },
+ {
+  "file": "clean__13307747.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "13307747_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.66
+ },
+ {
+  "file": "clean__13689780.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "13689780-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.51
+ },
+ {
+  "file": "clean__14584573.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "14584573-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.58
+ },
+ {
+  "file": "clean__15044058.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "15044058_1920_1080_24fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.59
+ },
+ {
+  "file": "clean__16861157.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "16861157_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.7
+ },
+ {
+  "file": "clean__3209012.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "3209012-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.5
+ },
+ {
+  "file": "clean__3325983.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "3325983-hd_1920_1080_24fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.59
+ },
+ {
+  "file": "clean__3797834.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "3797834-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.61
+ },
+ {
+  "file": "clean__4207458.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "4207458-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.71
+ },
+ {
+  "file": "clean__4267031.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "4267031-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.7
+ },
+ {
+  "file": "clean__4820932.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.72
+ },
+ {
+  "file": "clean__4912633.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "4912633-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.71
+ },
+ {
+  "file": "clean__4912636.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "4912636-hd_1920_1080_24fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.69
+ },
+ {
+  "file": "clean__5101693.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "5101693-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.76
+ },
+ {
+  "file": "clean__5789851.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "5789851-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.68
+ },
+ {
+  "file": "clean__6269878.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.66
+ },
+ {
+  "file": "clean__6890262.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "6890262-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.65
+ },
+ {
+  "file": "clean__7424485.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "7424485-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.72
+ },
+ {
+  "file": "clean__7752901.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "7752901-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.69
+ },
+ {
+  "file": "clean__7964845.mp4",
+  "kind": "clean",
+  "variant": "clean",
+  "base": "7964845-uhd_3840_2160_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.59
+ },
+ {
+  "file": "wm_small_url__13689780.mp4",
+  "kind": "watermark",
+  "variant": "wm_small_url",
+  "base": "13689780-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "www.foodstock.net",
+  "frac": 1.0,
+  "prob": 0.51
+ },
+ {
+  "file": "wm_small_url__7424485.mp4",
+  "kind": "watermark",
+  "variant": "wm_small_url",
+  "base": "7424485-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "ock.net",
+  "frac": 1.0,
+  "prob": 0.72
+ },
+ {
+  "file": "wm_graphic_logo__10320573.mp4",
+  "kind": "watermark",
+  "variant": "wm_graphic_logo",
+  "base": "10320573-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.86
+ },
+ {
+  "file": "wm_graphic_logo__10432005.mp4",
+  "kind": "watermark",
+  "variant": "wm_graphic_logo",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.8
+ },
+ {
+  "file": "wm_tiled__7424485.mp4",
+  "kind": "watermark",
+  "variant": "wm_tiled",
+  "base": "7424485-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "SAMPLE",
+  "frac": 1.0,
+  "prob": 0.92
+ },
+ {
+  "file": "wm_tiled__7752901.mp4",
+  "kind": "watermark",
+  "variant": "wm_tiled",
+  "base": "7752901-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "SAMPLE",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "wm_handle__13307747.mp4",
+  "kind": "watermark",
+  "variant": "wm_handle",
+  "base": "13307747_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@kitchen_day",
+  "frac": 1.0,
+  "prob": 0.84
+ },
+ {
+  "file": "wm_handle__6269878.mp4",
+  "kind": "watermark",
+  "variant": "wm_handle",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@kitchen_day",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "wm_chinese__4820932.mp4",
+  "kind": "watermark",
+  "variant": "wm_chinese",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "美食日记",
+  "frac": 1.0,
+  "prob": 0.93
+ },
+ {
+  "file": "wm_chinese__4912633.mp4",
+  "kind": "watermark",
+  "variant": "wm_chinese",
+  "base": "4912633-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "美食日记",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "wm_moving__13689780.mp4",
+  "kind": "watermark",
+  "variant": "wm_moving",
+  "base": "13689780-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@daily_kitchen",
+  "frac": 1.0,
+  "prob": 0.85
+ },
+ {
+  "file": "wm_moving__4820932.mp4",
+  "kind": "watermark",
+  "variant": "wm_moving",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@daily_kitchen",
+  "frac": 1.0,
+  "prob": 0.93
+ },
+ {
+  "file": "sub_chinese__4267031.mp4",
+  "kind": "subtitle",
+  "variant": "sub_chinese",
+  "base": "4267031-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "接下来把洋葱切成小丁",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "sub_chinese__5789851.mp4",
+  "kind": "subtitle",
+  "variant": "sub_chinese",
+  "base": "5789851-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "接下来把洋葱切成小丁",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_yellow__15044058.mp4",
+  "kind": "subtitle",
+  "variant": "sub_yellow",
+  "base": "15044058_1920_1080_24fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Now we cut it into thin slices",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_yellow__11308027.mp4",
+  "kind": "subtitle",
+  "variant": "sub_yellow",
+  "base": "11308027-hd_1920_1080_24fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Now we cut it into thin slices",
+  "frac": 1.0,
+  "prob": 0.91
+ },
+ {
+  "file": "sub_black_bar__7964845.mp4",
+  "kind": "subtitle",
+  "variant": "sub_black_bar",
+  "base": "7964845-uhd_3840_2160_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Then add a little salt and mix well",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_black_bar__10320573.mp4",
+  "kind": "subtitle",
+  "variant": "sub_black_bar",
+  "base": "10320573-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Then add a little salt and mix well",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_top__5789851.mp4",
+  "kind": "subtitle",
+  "variant": "sub_top",
+  "base": "5789851-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "今天做一道家常菜",
+  "frac": 1.0,
+  "prob": 0.92
+ },
+ {
+  "file": "sub_top__5101693.mp4",
+  "kind": "subtitle",
+  "variant": "sub_top",
+  "base": "5101693-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "今天做一道家常菜",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "sub_left__10432005.mp4",
+  "kind": "subtitle",
+  "variant": "sub_left",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "Add two eggs and stir",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "sub_left__13307747.mp4",
+  "kind": "subtitle",
+  "variant": "sub_left",
+  "base": "13307747_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "Add two eggs and stir",
+  "frac": 1.0,
+  "prob": 0.92
+ },
+ {
+  "file": "sub_short__6890262.mp4",
+  "kind": "subtitle",
+  "variant": "sub_short",
+  "base": "6890262-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "好吃",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_short__4820932.mp4",
+  "kind": "subtitle",
+  "variant": "sub_short",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "好吃",
+  "frac": 1.0,
+  "prob": 0.85
+ }
+]

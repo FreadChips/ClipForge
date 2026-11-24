@@ -130,6 +130,8 @@ def plan(store: Store, op_cfgs: list[dict], shot_params: dict, max_attempts: int
             except ImportError as e:
                 raise RuntimeError(f"算子 {op.name} 需要 {op.requires}，请先安装对应的可选依赖，"
                                    f"或在 pipeline.yaml 里把它设为 enabled: false") from e
+        if msg := op.missing():
+            raise RuntimeError(f"算子 {op.name}：{msg}，或在 pipeline.yaml 里把它设为 enabled: false")
     probes = store.features("probe", PROBE_KEY)
     shots_by_video = store.shots(detector.key)
     shot_errs = store.error_counts("shots", detector.key)

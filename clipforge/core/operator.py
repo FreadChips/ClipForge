@@ -61,6 +61,10 @@ class Op:
         ph = params_hash(self.params)
         return f"{self.version}+{ph}" if ph else self.version
 
+    def missing(self) -> str | None:
+        """缺模型文件等运行条件时返回提示，启动前统一检查；默认没有额外条件。"""
+        return None
+
     def setup(self) -> None:
         """加载模型等重资源；每个进程只执行一次。"""
 

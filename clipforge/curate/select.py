@@ -84,72 +84,51 @@ class Selection:
     team_rules: list[dict]
 
 
-# ---- 读 OCR v2 的原始文字框（判定都在这里做，改规则不用重跑 OCR） ----
+# ---- 叠加文字（字幕、文字水印）：读 OCR v3 的识别结果，判定都在这里做 ----
 
-BOTTOM_Y = 0.7  # 框中心在画面下方 30% 才算"底部"
+def text_evidence(o: dict, th: dict) -> dict:
+    """frac：能认出像样文字的采样点占比；corner：这些文字框落在四角的比例；sample：认出来的文字（给人看）。
 
-
-def ocr_boxes(o: dict) -> list[list[dict]]:
-    """把扁平列表 [x0,y0,x1,y1, ...] 还原成每个采样点的框，并算出真实宽高比、按 720p 折算的字高、中心位置。"""
-    w, h = o["frame_w"], o["frame_h"]
-    k = 720.0 / max(1, min(w, h))
-    out = []
-    for flat in o["boxes"]:
-        boxes = []
-        for i in range(0, len(flat), 4):
-            x0, y0, x1, y1 = flat[i:i + 4]
-            bw, bh = (x1 - x0) * w, (y1 - y0) * h
-            boxes.append({"cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2, "aspect": bw / max(bh, 1e-6), "h": bh * k})
-        out.append(boxes)
-    return out
-
-
-def subtitle_evidence(o: dict, th: dict) -> dict:
-    """逐帧找"字幕行"：底部 + 横长条 + 水平居中。字高够大的帧占比 = frac；只有小字的帧占比 = small_frac。"""
-    lo, hi = th["subtitle_center_band"]
-    per = ocr_boxes(o)
-    big = small = 0
-    heights = []
-    for boxes in per:
-        lines = [b for b in boxes if b["cy"] > BOTTOM_Y and b["aspect"] >= th["subtitle_min_aspect"]
-                 and lo <= b["cx"] <= hi]
-        heights += [b["h"] for b in lines]
-        if any(b["h"] >= th["subtitle_min_text_h"] for b in lines):
-            big += 1
-        elif lines:
-            small += 1
-    n = max(1, len(per))
-    return {"frac": big / n, "small_frac": small / n,
-            "text_h": float(np.median(heights)) if heights else 0.0}
+    "像样的文字" = 识别置信度够高、去掉空白后至少 ocr_min_chars 个字符。
+    纹理被误框时，识别结果通常置信度低或只有一两个符号，在这一步就被挡掉。
+    """
+    hit = boxes = corners = 0
+    seen: dict[str, int] = {}
+    for flat, texts, scores in zip(o["boxes"], o["texts"], o["scores"]):
+        good = [i for i, (tx, sc) in enumerate(zip(texts, scores))
+                if sc >= th["ocr_min_score"] and len("".join(tx.split())) >= th["ocr_min_chars"]]
+        hit += bool(good)
+        for i in good:
+            x0, y0, x1, y1 = flat[4 * i:4 * i + 4]
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            boxes += 1
+            corners += (cx < 0.3 or cx > 0.7) and (cy < 0.25 or cy > 0.75)
+            seen[texts[i]] = seen.get(texts[i], 0) + 1
+    return {"frac": hit / max(1, len(o["boxes"])), "corner": corners / max(1, boxes),
+            "sample": max(seen, key=seen.get) if seen else ""}
 
 
-def corner_text_frac(o: dict) -> dict[str, float]:
-    """水印的文字证据：每个角里出现横向文字框（宽高比 ≥ 1.5）的采样点比例。角的范围和 overlay 一致。"""
-    per = ocr_boxes(o)
-    hits: dict[str, int] = {}
-    for boxes in per:
-        seen = set()
-        for b in boxes:
-            if b["aspect"] < 1.5:
-                continue
-            row = "top" if b["cy"] < 0.25 else "bottom" if b["cy"] > 0.75 else None
-            col = "left" if b["cx"] < 0.3 else "right" if b["cx"] > 0.7 else None
-            if row and col:
-                seen.add(f"{row}_{col}")
-        for k in seen:
-            hits[k] = hits.get(k, 0) + 1
-    return {k: v / max(1, len(per)) for k, v in hits.items()}
+def overlay_code(tx: dict | None, vit_prob: float | None, th: dict) -> tuple[str, str] | None:
+    """判断叠加物：有文字时按位置分成字幕 / 水印；没有文字时才看水印模型（它分不清字幕和水印，只用来补图形 logo）。"""
+    if tx is not None and tx["frac"] >= th["text_frame_frac"]:
+        code = "HAS_WATERMARK" if tx["corner"] >= 0.5 else "HAS_SUBTITLE"
+        return code, f"文字「{tx['sample'][:24]}」，{tx['frac']:.0%} 的采样点有，{tx['corner']:.0%} 在四角"
+    if vit_prob is not None and vit_prob >= th["watermark_prob"]:
+        return "HAS_WATERMARK", f"水印模型概率 {vit_prob:.2f}，没有识别到文字"
+    return None
 
 
-def required_ops(req: Request, team_rules: list[dict], text_evidence: bool = True) -> list[str]:
+def required_ops(req: Request, team_rules: list[dict], enabled: set[str]) -> list[str]:
     ops = ["quality"]
-    for code, op in [("DUPLICATE", "phash"), ("HAS_WATERMARK", "overlay"), ("HAS_SUBTITLE", "ocr"),
-                     ("SLOW_MOTION", "slowmo")]:
-        if code in req.exclude and op not in ops:
+    for code, op in [("DUPLICATE", "phash"), ("SLOW_MOTION", "slowmo")]:
+        if code in req.exclude:
             ops.append(op)
-    # 水印还要 OCR 的文字证据；没装 OCR 时退化为只看像素证据
-    if "HAS_WATERMARK" in req.exclude and text_evidence and "ocr" not in ops:
-        ops.append("ocr")
+    if {"HAS_SUBTITLE", "HAS_WATERMARK"} & set(req.exclude):
+        # 只排除水印、又没装 OCR 时，可以只靠水印模型；其余情况都需要 OCR（没算过就报 NOT_COMPUTED，不悄悄放过）
+        if "ocr" in enabled or "HAS_SUBTITLE" in req.exclude or "wmvit" not in enabled:
+            ops.append("ocr")
+        if "HAS_WATERMARK" in req.exclude and "wmvit" in enabled:
+            ops.append("wmvit")
     if not req.actions_any:
         ops.append("embed")
     for r in team_rules:
@@ -199,8 +178,10 @@ def select(store: Store, req: Request, cfg: PipelineConfig, taxonomy: dict,
            team_rules: list[dict]) -> Selection:
     th = {**cfg.thresholds, **req.threshold_overrides}
     warnings = [f"未澄清：{a['question']}（暂按单独类别处理，不计入需求）" for a in ambiguities(req, taxonomy)]
-    text_evidence = any(o["name"] == "ocr" for o in cfg.enabled_ops())
-    ops = required_ops(req, team_rules, text_evidence)
+    unknown = sorted(set(req.threshold_overrides) - set(cfg.thresholds))
+    if unknown:  # 阈值改过名的旧需求：不能悄悄不生效
+        warnings.append(f"需求里的阈值 {unknown} 已不存在，没有生效；可用：{sorted(cfg.thresholds)}")
+    ops = required_ops(req, team_rules, {o["name"] for o in cfg.enabled_ops()})
     op_keys = {n: build_op(n, cfg.op_params(n)).key for n in ops}
     feats = {n: store.features(n, k) for n, k in op_keys.items()}
     detector = ShotDetector(**cfg.shots)
@@ -237,22 +218,16 @@ def select(store: Store, req: Request, cfg: PipelineConfig, taxonomy: dict,
                 c.fail("A", "WRONG_ORIENTATION", f"{c.width}x{c.height}，需要 {req.orientation}")
         if "SLOW_MOTION" in req.exclude and feats["slowmo"][c.shot_id]["kw_hit"]:
             c.fail("A", "SLOW_MOTION", f"keyword={feats['slowmo'][c.shot_id]['evidence']}")
-        if "HAS_WATERMARK" in req.exclude:
-            # 两路证据都满足才判水印：像素（这个角的静态边缘明显多于其他角）+ 文字（同一个角持续出现文字框）
-            o = feats["overlay"][c.shot_id]
-            pix = o["wm_score"]
-            text = corner_text_frac(feats["ocr"][c.shot_id]).get(o["wm_corner"], 0.0) if text_evidence else None
-            c.evidence["wm_score"] = round(pix, 4)
-            if text is not None:
-                c.evidence["wm_text_frac"] = round(text, 2)
-            if pix >= th["watermark_score"] and (text is None or text >= th["watermark_text_frac"]):
-                why = f"wm_score={pix:.3f}, corner={o['wm_corner']}"
-                c.fail("A", "HAS_WATERMARK", why + (f", text_frac={text:.2f}" if text is not None else ""))
-        if "HAS_SUBTITLE" in req.exclude:
-            ev = subtitle_evidence(feats["ocr"][c.shot_id], th)
-            c.evidence.update(subtitle_frac=round(ev["frac"], 2), small_text_frac=round(ev["small_frac"], 2))
-            if ev["frac"] >= th["subtitle_bottom_frac"]:
-                c.fail("A", "HAS_SUBTITLE", f"frac={ev['frac']:.2f}, text_h={ev['text_h']:.0f}px")
+        if {"HAS_SUBTITLE", "HAS_WATERMARK"} & set(req.exclude):
+            tx = text_evidence(feats["ocr"][c.shot_id], th) if "ocr" in ops else None
+            vit = feats["wmvit"][c.shot_id]["prob"] if "wmvit" in ops else None
+            if tx is not None:
+                c.evidence.update(text_frac=round(tx["frac"], 2), text_sample=tx["sample"][:24])
+            if vit is not None:
+                c.evidence["watermark_prob"] = round(vit, 2)
+            found = overlay_code(tx, vit, th)
+            if found and found[0] in req.exclude:
+                c.fail("A", *found)
     funnel.append((STAGES[1], len(alive())))
 
     # ---- B 窗口搜索 + C 动作匹配 ----

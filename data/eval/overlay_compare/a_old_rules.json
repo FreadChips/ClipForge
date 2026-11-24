@@ -1,0 +1,437 @@
+{
+ "seconds": 25.578476428985596,
+ "rows": {
+  "clean__10320573.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__10432005.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__11308027.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__12691834.mp4": {
+   "wm_pixel": 0.06052674833619579,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__13307747.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__13689780.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__14584573.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.75,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__15044058.mp4": {
+   "wm_pixel": 0.010171512720051526,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__16861157.mp4": {
+   "wm_pixel": 0.004294526889222843,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__3209012.mp4": {
+   "wm_pixel": 0.0048362695899527575,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__3325983.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__3797834.mp4": {
+   "wm_pixel": 0.0005979296371833413,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__4207458.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__4267031.mp4": {
+   "wm_pixel": 0.024245920996135685,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__4820932.mp4": {
+   "wm_pixel": 0.0004662677114641478,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__4912633.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__4912636.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__5101693.mp4": {
+   "wm_pixel": 0.0052463503649635024,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__5789851.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__6269878.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__6890262.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__7424485.mp4": {
+   "wm_pixel": 0.04894301470588236,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__7752901.mp4": {
+   "wm_pixel": 0.00045452715757835985,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "clean__7964845.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_small_url__13689780.mp4": {
+   "wm_pixel": 0.0010264598540145986,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_small_url__7424485.mp4": {
+   "wm_pixel": 0.044921875,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_graphic_logo__10320573.mp4": {
+   "wm_pixel": 0.021254595588235295,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_graphic_logo__10432005.mp4": {
+   "wm_pixel": 0.02079503676470588,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_tiled__7424485.mp4": {
+   "wm_pixel": 0.04572610294117646,
+   "wm_text": 0.5,
+   "wm_flag": false,
+   "any_corner_text": 0.5,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_tiled__7752901.mp4": {
+   "wm_pixel": 0.0024739024259338785,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_handle__13307747.mp4": {
+   "wm_pixel": 0.026769301470588234,
+   "wm_text": 0.75,
+   "wm_flag": false,
+   "any_corner_text": 0.75,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_handle__6269878.mp4": {
+   "wm_pixel": 0.025228360156589823,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_chinese__4820932.mp4": {
+   "wm_pixel": 0.02439267791970803,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.25,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_chinese__4912633.mp4": {
+   "wm_pixel": 0.018818430656934306,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_moving__13689780.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.25,
+   "wm_flag": false,
+   "any_corner_text": 0.25,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "wm_moving__4820932.mp4": {
+   "wm_pixel": 0.0010340073529411763,
+   "wm_text": 0.25,
+   "wm_flag": false,
+   "any_corner_text": 0.25,
+   "sub_frac": 0.5,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_chinese__4267031.mp4": {
+   "wm_pixel": 0.02872494230356376,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_chinese__5789851.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_yellow__15044058.mp4": {
+   "wm_pixel": 0.01050527989480464,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_yellow__11308027.mp4": {
+   "wm_pixel": 5.870276942893907e-06,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_black_bar__7964845.mp4": {
+   "wm_pixel": 0.0009191176470588235,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_black_bar__10320573.mp4": {
+   "wm_pixel": 0.000556837698583083,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 1.0,
+   "sub_flag": true,
+   "sub_flag16": true
+  },
+  "sub_top__5789851.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "sub_top__5101693.mp4": {
+   "wm_pixel": 0.004904197080291972,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "sub_left__10432005.mp4": {
+   "wm_pixel": 0.04721966911764706,
+   "wm_text": 1.0,
+   "wm_flag": true,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "sub_left__13307747.mp4": {
+   "wm_pixel": 0.028952205882352942,
+   "wm_text": 1.0,
+   "wm_flag": false,
+   "any_corner_text": 1.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "sub_short__6890262.mp4": {
+   "wm_pixel": 0.0,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": false
+  },
+  "sub_short__4820932.mp4": {
+   "wm_pixel": 0.0010382004079003864,
+   "wm_text": 0.0,
+   "wm_flag": false,
+   "any_corner_text": 0.0,
+   "sub_frac": 0.0,
+   "sub_flag": false,
+   "sub_flag16": true
+  }
+ }
+}

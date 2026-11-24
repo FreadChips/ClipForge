@@ -1,0 +1,302 @@
+[
+ {
+  "file": "wm_rotated__10320573.mp4",
+  "kind": "watermark",
+  "variant": "wm_rotated",
+  "base": "10320573-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "VIDEOLAB",
+  "frac": 1.0,
+  "prob": 0.94
+ },
+ {
+  "file": "wm_rotated__3325983.mp4",
+  "kind": "watermark",
+  "variant": "wm_rotated",
+  "base": "3325983-hd_1920_1080_24fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "VIDEOLAB",
+  "frac": 1.0,
+  "prob": 0.92
+ },
+ {
+  "file": "wm_outline_logo__4820932.mp4",
+  "kind": "watermark",
+  "variant": "wm_outline_logo",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.76
+ },
+ {
+  "file": "wm_outline_logo__5101693.mp4",
+  "kind": "watermark",
+  "variant": "wm_outline_logo",
+  "base": "5101693-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.96
+ },
+ {
+  "file": "wm_center_big__15044058.mp4",
+  "kind": "watermark",
+  "variant": "wm_center_big",
+  "base": "15044058_1920_1080_24fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "PREVIEW",
+  "frac": 1.0,
+  "prob": 0.77
+ },
+ {
+  "file": "wm_center_big__10432005.mp4",
+  "kind": "watermark",
+  "variant": "wm_center_big",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "PREVIEW",
+  "frac": 0.75,
+  "prob": 0.8
+ },
+ {
+  "file": "wm_logo_handle__4912636.mp4",
+  "kind": "watermark",
+  "variant": "wm_logo_handle",
+  "base": "4912636-hd_1920_1080_24fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@meishi",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "wm_logo_handle__4207458.mp4",
+  "kind": "watermark",
+  "variant": "wm_logo_handle",
+  "base": "4207458-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "@meishi",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "wm_timestamp__13689780.mp4",
+  "kind": "watermark",
+  "variant": "wm_timestamp",
+  "base": "13689780-hd_1920_1080_25fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "2024-05-01 12:30:08",
+  "frac": 1.0,
+  "prob": 0.66
+ },
+ {
+  "file": "wm_timestamp__7424485.mp4",
+  "kind": "watermark",
+  "variant": "wm_timestamp",
+  "base": "7424485-hd_1920_1080_30fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "2024-05-01 12:30:08",
+  "frac": 1.0,
+  "prob": 0.87
+ },
+ {
+  "file": "wm_star__4912633.mp4",
+  "kind": "watermark",
+  "variant": "wm_star",
+  "base": "4912633-hd_1920_1080_30fps.mp4",
+  "code": "",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.73
+ },
+ {
+  "file": "wm_star__12691834.mp4",
+  "kind": "watermark",
+  "variant": "wm_star",
+  "base": "12691834-hd_1920_1080_60fps.mp4",
+  "code": "HAS_WATERMARK",
+  "text": "",
+  "frac": 0.0,
+  "prob": 0.87
+ },
+ {
+  "file": "sub_bilingual__3209012.mp4",
+  "kind": "subtitle",
+  "variant": "sub_bilingual",
+  "base": "3209012-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "把面糊慢慢倒进锅里",
+  "frac": 1.0,
+  "prob": 0.96
+ },
+ {
+  "file": "sub_bilingual__6269878.mp4",
+  "kind": "subtitle",
+  "variant": "sub_bilingual",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "把面糊慢慢倒进锅里",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_small__4820932.mp4",
+  "kind": "subtitle",
+  "variant": "sub_small",
+  "base": "4820932-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "先把水烧开",
+  "frac": 1.0,
+  "prob": 0.73
+ },
+ {
+  "file": "sub_small__10432005.mp4",
+  "kind": "subtitle",
+  "variant": "sub_small",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "先把水烧开",
+  "frac": 1.0,
+  "prob": 0.68
+ },
+ {
+  "file": "sub_vertical__6269878.mp4",
+  "kind": "subtitle",
+  "variant": "sub_vertical",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "小火慢煮十分钟",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_vertical__6890262.mp4",
+  "kind": "subtitle",
+  "variant": "sub_vertical",
+  "base": "6890262-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "小火慢煮十分钟",
+  "frac": 1.0,
+  "prob": 0.93
+ },
+ {
+  "file": "sub_grey__3209012.mp4",
+  "kind": "subtitle",
+  "variant": "sub_grey",
+  "base": "3209012-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Mix unt smooth",
+  "frac": 1.0,
+  "prob": 0.5
+ },
+ {
+  "file": "sub_grey__6890262.mp4",
+  "kind": "subtitle",
+  "variant": "sub_grey",
+  "base": "6890262-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "Mix until smooth",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_karaoke__7964845.mp4",
+  "kind": "subtitle",
+  "variant": "sub_karaoke",
+  "base": "7964845-uhd_3840_2160_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "搅拌均匀再加盐",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_karaoke__10432005.mp4",
+  "kind": "subtitle",
+  "variant": "sub_karaoke",
+  "base": "10432005-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "搅拌均匀再加盐",
+  "frac": 1.0,
+  "prob": 0.97
+ },
+ {
+  "file": "sub_fade__10320573.mp4",
+  "kind": "subtitle",
+  "variant": "sub_fade",
+  "base": "10320573-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "最后撒上葱花",
+  "frac": 0.5,
+  "prob": 0.77
+ },
+ {
+  "file": "sub_fade__6269878.mp4",
+  "kind": "subtitle",
+  "variant": "sub_fade",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "最后撒上葱花",
+  "frac": 0.5,
+  "prob": 0.78
+ },
+ {
+  "file": "scene_moving_en__3209012.mp4",
+  "kind": "scene",
+  "variant": "scene_moving_en",
+  "base": "3209012-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "ORGANIC",
+  "frac": 1.0,
+  "prob": 0.49
+ },
+ {
+  "file": "scene_moving_en__7964845.mp4",
+  "kind": "scene",
+  "variant": "scene_moving_en",
+  "base": "7964845-uhd_3840_2160_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "ORGANIC",
+  "frac": 1.0,
+  "prob": 0.7
+ },
+ {
+  "file": "scene_moving_cn__6890262.mp4",
+  "kind": "scene",
+  "variant": "scene_moving_cn",
+  "base": "6890262-hd_1920_1080_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "橄榄油",
+  "frac": 1.0,
+  "prob": 0.67
+ },
+ {
+  "file": "scene_moving_cn__5789851.mp4",
+  "kind": "scene",
+  "variant": "scene_moving_cn",
+  "base": "5789851-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "橄榄油",
+  "frac": 1.0,
+  "prob": 0.78
+ },
+ {
+  "file": "scene_static__13689780.mp4",
+  "kind": "scene",
+  "variant": "scene_static",
+  "base": "13689780-hd_1920_1080_25fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "COFFEE",
+  "frac": 1.0,
+  "prob": 0.67
+ },
+ {
+  "file": "scene_static__6269878.mp4",
+  "kind": "scene",
+  "variant": "scene_static",
+  "base": "6269878-uhd_2160_4096_30fps.mp4",
+  "code": "HAS_SUBTITLE",
+  "text": "COFFEE",
+  "frac": 1.0,
+  "prob": 0.96
+ }
+]

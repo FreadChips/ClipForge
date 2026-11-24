@@ -1,6 +1,6 @@
-# 第三轮：需求本身不变（同 req_002），团队新增规则"不要多人画面"（configs/team_rules.yaml），在 v2 基础上重出
+# 第三轮：需求本身不变（同 req_002），团队新增规则"不要多人画面"（configs/team_rules.yaml），在第二轮基础上重出
 request_id: req_003
-parent_pack: packs/req_002_v2
+parent_pack: packs/r2
 text: >
   需求同第二轮。团队新规定：多人同时操作的画面不进训练集，按新规则重新出包。
 clarifications:
@@ -11,16 +11,14 @@ clarifications:
   - q: 两种动作要不要各 10 段？
     a: 各 10 段
   - q: 同一个原视频最多出几段？
-    a: 1 段
-  - q: 小字号字幕也算字幕吗？
-    a: 算，只要能看出是字幕就排除
+    a: 2 段（第二轮改为 1 段）
+  - q: 要不要统一画面方向？
+    a: 统一横屏
   - q: 同一个原视频的不同机位算重复吗？
     a: 算，同一个原视频最多出 1 段
   - q: 酱汁、蜂蜜、面糊算不算倒液体？
     a: 都算
-  - q: 第 5 段是竖屏，要不要统一方向？
-    a: 统一横屏
-quota: {chop: 10, stir: 10, pour_liquid: 6}
+quota: {chop: 10, stir: 10, pour_liquid: 6, place: 3}
 taxonomy_overrides:
   stir: {include: [whisk, stir_fry]}
   chop: {include: [mince_meat], exclude: [peel]}
@@ -30,7 +28,5 @@ constraints:
   min_short_side: 720
   orientation: landscape
 exclude: [BLACK_FRAMES, DUPLICATE, SLOW_MOTION, HAS_SUBTITLE, HAS_WATERMARK]
-threshold_overrides:
-  subtitle_min_text_h: 16
 diversity: {max_per_source_video: 1}
 review: required
